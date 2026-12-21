@@ -11,15 +11,16 @@ python3 -m lab.corpus stats data/*.jsonl.gz
 python3 -m lab.corpus chat data/*.jsonl.gz > training.jsonl
 ```
 
-The chat export starts with the task. Each assistant tool call has a function name, a JSON argument string and a matching tool response. The final assistant message summarizes the change. The converter keeps failed attempts. It leaves out commit IDs, digests and the final answer until the work is done. To train on tool use, supervise the assistant messages and mask observations and prompts according to your trainer's chat template.
+The chat export starts with the task. Each assistant tool call has a function name, a JSON argument string and a matching tool response. The final assistant message summarizes the change. The converter keeps failed attempts. The prompt contains just the task. Commit IDs and digests stay in the original records. To train on tool use, supervise the assistant messages and mask observations and prompts according to your trainer's chat template.
 
 An episode records the commands issued through the [recorder](../RECORDING.md). It represents source changes between those commands as patches. An editor can make several changes between observations. A recording covers the resulting edits, selected reads and program executions. It omits private conversations, hidden reasoning, unrelated shell commands and editor keystrokes.
 
 ## Replay
 
-Run only recordings you trust. Replay executes Blood programs with the permissions of your account. Use a disposable environment for independent verification.
+Run only recordings you trust. Replay executes Blood programs with the permissions of your account. Use a disposable environment for independent verification. Review [mise.toml](../mise.toml) before trusting the checkout.
 
 ```sh
+mise trust
 mise install
 mise run corpus -- fetch data/*.jsonl.gz
 mise run replay -- data/*.jsonl.gz

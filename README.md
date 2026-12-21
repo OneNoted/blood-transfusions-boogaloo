@@ -25,15 +25,16 @@ python3 -m lab.corpus chat data/*.jsonl.gz > training.jsonl
 | [Spruce](https://github.com/OneNoted/blood-spruce) | Compile scripts with lexical scopes and loops to bytecode, disassemble them and run them on a stack machine |
 | [Strata](https://github.com/OneNoted/blood-strata) | Record telemetry on simulated SPI NOR flash and recover a filesystem after power loss |
 
-Clone any project and run `mise install` and `mise run test` from its root. The [Quarry releases](https://github.com/OneNoted/blood-quarry/tags), for example, let you check out a working database before and after the planner landed. Look in `docs/releases/` for examples and compatibility notes.
+Clone any project and review its `mise.toml`. From its root, run `mise trust`, `mise install` and `mise run test`. The [Quarry releases](https://github.com/OneNoted/blood-quarry/tags), for example, let you check out a working database before and after the planner landed. Look in `docs/releases/` for examples and compatibility notes.
 
 [Download the recordings and export chat JSONL](data/README.md) or [record a development task](RECORDING.md) against a specific Git revision.
 
 ## Check the verifier
 
-Install [mise](https://mise.jdx.dev/) and Git on Linux. Mise builds Transfusion once and shares that revision across projects.
+Install [mise](https://mise.jdx.dev/) and Git on Linux. Review [mise.toml](mise.toml) before trusting the checkout. Mise builds Transfusion once and shares that revision across projects.
 
 ```sh
+mise trust
 mise install
 mise run test
 ```
