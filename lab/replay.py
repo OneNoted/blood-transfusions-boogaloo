@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 from . import blood
-from .operations import digest, execute, sources
+from .operations import INPUTS, contents, digest, execute, sources
 
 
 def snapshot(repo, commit):
@@ -36,7 +36,7 @@ def checkout(root, repo, commit):
 
 
 def replay(row, projects, root):
-    if row["compiler"] != blood.REVISION or row["version"] != 1:
+    if row["compiler"] != blood.REVISION or row["version"] not in (1, 2):
         raise ValueError("Unsupported compiler or trace version")
     if not re.fullmatch(r"blood-[a-z0-9-]+", row["project"]):
         raise ValueError("Expected a Blood repository name")
@@ -46,20 +46,23 @@ def replay(row, projects, root):
     if row["origin"] == "development":
         expected = {}
         for path, data in snapshot(repo, row["head"]):
-            if path.parts[0] in ("examples", "fixtures"):
-                (root / path).parent.mkdir(parents=True, exist_ok=True)
-                (root / path).write_bytes(data)
+            if path.parts[0] in INPUTS:
+                if row["version"] == 1:
+                    (root / path).parent.mkdir(parents=True, exist_ok=True)
+                    (root / path).write_bytes(data)
+                else:
+                    expected[path.as_posix()] = contents(data)
             if (
                 path.as_posix() == "package.blood"
                 or path.parts[0] == "src"
                 and path.suffix == ".blood"
             ):
-                expected[path.as_posix()] = data.decode()
+                expected[path.as_posix()] = contents(data)
         if digest(expected) != row["final"]:
             raise ValueError("Final source digest differs from the submitted commit")
     else:
         raise ValueError("Unknown origin")
-    files = sources(root)
+    files = sources(root, row["version"])
     if digest(files) != row["initial"]:
         raise ValueError("Starting tree mismatch")
     for number, event in enumerate(row["events"], 1):
@@ -69,7 +72,7 @@ def replay(row, projects, root):
             raise ValueError(
                 f"Different observation at step {number} ({action['op']}): {str(actual)[:350]}"
             )
-    if digest(sources(root)) != row["final"]:
+    if digest(sources(root, row["version"])) != row["final"]:
         raise ValueError("Final tree mismatch")
     if blood.run(root, "check")["status"]:
         raise ValueError("Submission failed check")

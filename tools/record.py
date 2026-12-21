@@ -51,9 +51,9 @@ def record(root, op, *args):
         if active.exists() or git("status", "--porcelain"):
             raise ValueError("Begin on a clean commit with no active task")
         directory.mkdir(parents=True, exist_ok=True)
-        initial = sources(root)
+        initial = sources(root, 2)
         state = {
-            "version": 1,
+            "version": 2,
             "origin": "development",
             "project": root.name,
             "base": head,
@@ -67,7 +67,7 @@ def record(root, op, *args):
         save(active, state)
         return 0
     state = json.loads(active.read_text())
-    current = sources(root)
+    current = sources(root, state["version"])
     for action in changes(state["files"], current):
         result = edit(state["files"], action)
         state["events"].append({"action": action, "observation": result})
@@ -78,7 +78,15 @@ def record(root, op, *args):
             raise ValueError("Commit the change before finishing")
         if git("rev-parse", "HEAD^") != state["base"]:
             raise ValueError("Record one commit per task")
-        if digest(current) == state["initial"]:
+        if not git(
+            "diff",
+            "--name-only",
+            state["base"],
+            head,
+            "--",
+            "package.blood",
+            ":(glob)src/**/*.blood",
+        ):
             raise ValueError("This task has no Blood changes")
         for command in ["check", "test"]:
             if observe(state, root, {"op": command}):

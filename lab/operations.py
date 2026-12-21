@@ -1,3 +1,4 @@
+import base64
 import difflib
 import hashlib
 import json
@@ -5,10 +6,28 @@ import re
 
 from . import blood
 
+INPUTS = ("examples", "fixtures")
 
-def sources(root):
+
+def contents(data):
+    try:
+        return data.decode()
+    except UnicodeDecodeError:
+        return {"base64": base64.b64encode(data).decode("ascii")}
+
+
+def sources(root, version=1):
     paths = [root / "package.blood", *sorted((root / "src").rglob("*.blood"))]
-    return {p.relative_to(root).as_posix(): p.read_text() for p in paths if p.is_file()}
+    if version == 2:
+        for folder in INPUTS:
+            paths.extend(sorted((root / folder).rglob("*")))
+    files = {}
+    for p in paths:
+        if p.is_symlink() or not p.resolve().is_relative_to(root.resolve()):
+            raise ValueError(f"Invalid source path: {p}")
+        if p.is_file():
+            files[p.relative_to(root).as_posix()] = contents(p.read_bytes())
+    return files
 
 
 def digest(files):
@@ -24,6 +43,10 @@ def changes(before, after):
             yield {"op": "remove", "path": path, "old": before[path]}
             continue
         if path not in before:
+            yield {"op": "create", "path": path, "text": after[path]}
+            continue
+        if not isinstance(before[path], str) or not isinstance(after[path], str):
+            yield {"op": "remove", "path": path, "old": before[path]}
             yield {"op": "create", "path": path, "text": after[path]}
             continue
         old = before[path].splitlines(True)
@@ -45,8 +68,16 @@ def changes(before, after):
 
 def edit(files, action):
     path = action["path"]
-    if path != "package.blood" and not re.fullmatch(
-        r"src/(?:[\w-]+/)*[\w-]+\.blood", path
+    parts = path.split("/")
+    is_input = (
+        len(parts) > 1
+        and parts[0] in INPUTS
+        and all(part not in ("", ".", "..") and "\\" not in part for part in parts)
+    )
+    if (
+        not is_input
+        and path != "package.blood"
+        and not re.fullmatch(r"src/(?:[\w-]+/)*[\w-]+\.blood", path)
     ):
         raise ValueError(f"Not a source path: {path}")
     if action["op"] == "create":
@@ -82,6 +113,8 @@ def execute(root, action, files=None):
     if op == "read":
         if action["path"] not in files:
             return {"error": "Source file not found"}
+        if not isinstance(files[action["path"]], str):
+            return {"error": "Binary file"}
         start = action["start"]
         lines = files[action["path"]].splitlines()
         return {
@@ -94,6 +127,8 @@ def execute(root, action, files=None):
     if op == "find":
         matches = []
         for path, text in sorted(files.items()):
+            if not isinstance(text, str):
+                continue
             for i, line in enumerate(text.splitlines(), 1):
                 if action["query"] in line:
                     matches.append(f"{path}:{i} {line}")
@@ -108,5 +143,11 @@ def execute(root, action, files=None):
         target.unlink()
     else:
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(files[action["path"]])
+        content = files[action["path"]]
+        data = (
+            content.encode()
+            if isinstance(content, str)
+            else base64.b64decode(content["base64"], validate=True)
+        )
+        target.write_bytes(data)
     return result

@@ -2,7 +2,7 @@
 
 Run `mise install` in this repository. Clone the Blood project under `projects/` and start on a clean commit. Keep its Blood sources in `src/` and use one `package.blood` manifest.
 
-The recorder observes only the commands you run through it and changes to those Blood files between commands. It records source edits as line-based patches with the old text. Shell history, editor actions and private conversations are outside the format.
+The recorder observes only the commands you run through it and changes to your Blood sources, examples and fixtures between commands. It records source edits as line-based patches with the old text. Shell history, editor actions and private conversations are outside the format.
 
 ## Capture a change
 
@@ -45,4 +45,4 @@ Return to the root of this repository. Use a full clone of each project so Git c
 mise run replay -- runs/live/*/*.json
 ```
 
-Each task gets an empty temporary directory with the base sources, example files, fixtures and an empty `build/` directory. Examples and fixtures added in the task's commit are available during replay. The runner compares each observation, the final Blood source digest and the committed source tree. It runs the whole suite once more and rejects zero tests. Output paths under the project root and per-test durations are normalized. The original workspace stays untouched.
+Each task gets an empty temporary directory with the base sources, example files, fixtures and an empty `build/` directory. Version 2 records changes under `examples/` and `fixtures/` at the step where they occur. Binary inputs use base64. Version 1 overlays those directories from the final commit at the start of replay. A run that reads from `build/` must produce that input during the same recording. The runner compares each observation, the final Blood source digest and the committed source tree. It runs the whole suite once more and rejects zero tests. Output paths under the project root and per-test durations are normalized. The original workspace stays untouched.
