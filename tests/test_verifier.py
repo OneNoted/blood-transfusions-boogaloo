@@ -5,8 +5,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from lab.blood import BINARY as BLOOD
+
 ROOT = Path(__file__).resolve().parents[1]
-BLOOD = ROOT / ".tools/blood"
 
 
 class VerifierTest(unittest.TestCase):
@@ -19,15 +20,24 @@ class VerifierTest(unittest.TestCase):
     def blood(self, *args):
         env = {k: v for k, v in os.environ.items() if not k.startswith("BLOOD_")}
         return subprocess.run(
-            [BLOOD, *args], cwd=self.root, env=env, text=True, capture_output=True, timeout=10
+            [BLOOD, *args],
+            cwd=self.root,
+            env=env,
+            text=True,
+            capture_output=True,
+            check=False,
+            timeout=10,
         )
 
     def test_wrong_departure_is_detected_and_fixed(self):
         path = self.root / "src/clock.blood"
         fixed = path.read_text()
-        path.write_text(fixed.replace(
-            "ready + (headway - ready % headway) % headway", "ready / headway * headway"
-        ))
+        path.write_text(
+            fixed.replace(
+                "ready + (headway - ready % headway) % headway",
+                "ready / headway * headway",
+            )
+        )
         self.assertEqual(self.blood("check").returncode, 0)
         broken = self.blood("test")
         self.assertEqual(broken.returncode, 1)

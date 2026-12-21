@@ -1,0 +1,21 @@
+[tools]
+rust = "1.96.1"
+python = "3.14.7"
+
+[tools."cargo:AfkaraLP/transfusion"]
+version = "rev:543fb88ec255ab785ac9098b5693c81f5394a580"
+locked = true
+install_env = { TRANSFUSION_RUNTIME = "0", CARGO_BUILD_JOBS = "2", CARGO_NET_GIT_FETCH_WITH_CLI = "true" }
+
+[tasks.test]
+description = "Test the verifier and the recording format"
+run = "python3 -m unittest discover -s tests"
+
+[tasks.demo]
+description = "Run the departure example"
+dir = "tests/departures"
+run = "transfusion run"
+
+[tasks.replay]
+description = "Replay captured tasks using their Git revisions"
+run = "python3 -m lab.replay"

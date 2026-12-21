@@ -1,0 +1,114 @@
+import argparse
+import io
+import json
+import re
+import subprocess
+import tarfile
+import tempfile
+from pathlib import Path
+
+from . import blood
+from .operations import digest, execute, sources
+
+
+def snapshot(repo, commit):
+    if not re.fullmatch(r"[a-f0-9]{40}", commit):
+        raise ValueError("Expected a complete Git commit ID")
+    blob = subprocess.check_output(["git", "-C", repo, "archive", commit])
+    with tarfile.open(fileobj=io.BytesIO(blob)) as archive:
+        for member in archive:
+            if member.isfile():
+                path = Path(member.name)
+                if path.is_absolute() or ".." in path.parts:
+                    raise ValueError("Invalid archive member")
+                yield path, archive.extractfile(member).read()
+
+
+def checkout(root, repo, commit):
+    for path, data in snapshot(repo, commit):
+        if path.name == "package.blood" or path.parts[0] in (
+            "src",
+            "examples",
+            "fixtures",
+        ):
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / path).write_bytes(data)
+
+
+def replay(row, projects, root):
+    if row["compiler"] != blood.REVISION or row["version"] != 1:
+        raise ValueError("Unsupported compiler or trace version")
+    if not re.fullmatch(r"blood-[a-z0-9-]+", row["project"]):
+        raise ValueError("Expected a Blood repository name")
+    repo = projects / row["project"]
+    checkout(root, repo, row["base"])
+    (root / "build").mkdir()
+    if row["origin"] == "development":
+        expected = {}
+        for path, data in snapshot(repo, row["head"]):
+            if path.parts[0] in ("examples", "fixtures"):
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_bytes(data)
+            if (
+                path.as_posix() == "package.blood"
+                or path.parts[0] == "src"
+                and path.suffix == ".blood"
+            ):
+                expected[path.as_posix()] = data.decode()
+        if digest(expected) != row["final"]:
+            raise ValueError("Final source digest differs from the submitted commit")
+    else:
+        raise ValueError("Unknown origin")
+    files = sources(root)
+    if digest(files) != row["initial"]:
+        raise ValueError("Starting tree mismatch")
+    for number, event in enumerate(row["events"], 1):
+        action = event["action"]
+        actual = execute(root, action, files)
+        if actual != event["observation"]:
+            raise ValueError(
+                f"Different observation at step {number} ({action['op']}): {str(actual)[:350]}"
+            )
+    if digest(sources(root)) != row["final"]:
+        raise ValueError("Final tree mismatch")
+    if blood.run(root, "check")["status"]:
+        raise ValueError("Submission failed check")
+    suite = blood.run(root, "test")
+    if suite["status"]:
+        raise ValueError("Submission failed tests")
+    return len(suite["tests"])
+
+
+def verify(row, projects):
+    with tempfile.TemporaryDirectory() as work:
+        return replay(row, projects, Path(work))
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Replay project actions in fresh directories"
+    )
+    parser.add_argument("files", nargs="+", type=Path)
+    parser.add_argument("--projects", type=Path, default=blood.ROOT / "projects")
+    args = parser.parse_args()
+    total = 0
+    for path in args.files:
+        if path.name == "active.json":
+            continue
+        with path.open() as stream:
+            rows = (
+                map(json.loads, stream)
+                if path.suffix == ".jsonl"
+                else [json.load(stream)]
+            )
+            for row in rows:
+                count = verify(row, args.projects)
+                total += 1
+                print(f"{row['project']} {row['head'][:10]} {count} tests passed")
+    if total == 0:
+        parser.error("No completed tasks")
+    print(f"Replayed {total} tasks")
+
+
+if __name__ == "__main__":
+    main()
