@@ -2,6 +2,15 @@
 
 A collection of standalone [Blood](https://github.com/anomalyco/blood) projects and replayable coding tasks for supervised fine-tuning. Each project keeps its own Git history. This repository holds the verifier and the data tools.
 
+## Development traces
+
+The [first batch](data/batch-0001.jsonl.gz) contains 256 replayed changes across eight repositories. In 102 of them you can see a command fail before the final test suite passes. Each record links one requirement to a parent commit, observed tool calls, source patches and a tested commit.
+
+```sh
+python3 -m lab.corpus stats data/*.jsonl.gz
+python3 -m lab.corpus chat data/*.jsonl.gz > training.jsonl
+```
+
 ## Projects
 
 | Project | What you can do |
