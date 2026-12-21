@@ -2,16 +2,23 @@ import os
 import re
 import subprocess
 import tomllib
+from functools import cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = tomllib.loads((ROOT / "mise.toml").read_text())["tools"]
 REVISION = TOOLS["cargo:AfkaraLP/transfusion"]["version"].removeprefix("rev:")
-BINARY = Path(
-    subprocess.check_output(
-        ["mise", "which", "transfusion"], cwd=ROOT, text=True
-    ).strip()
-)
+
+
+@cache
+def binary():
+    return Path(
+        subprocess.check_output(
+            ["mise", "which", "transfusion"], cwd=ROOT, text=True
+        ).strip()
+    )
+
+
 SUITE = re.compile(r"ok passed=([1-9][0-9]*) failed=0")
 PASS = re.compile(r"^PASS (.*) \((.*?\.blood)\) [0-9.]+s$", re.MULTILINE)
 
@@ -23,7 +30,7 @@ def run(root, command, *args, timeout=20):
     if command == "test":
         env["BLOOD_VERBOSE"] = "1"
     result = subprocess.run(
-        [BINARY, command, *args],
+        [binary(), command, *args],
         cwd=root,
         env=env,
         stdin=subprocess.DEVNULL,

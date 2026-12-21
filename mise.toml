@@ -19,3 +19,7 @@ run = "transfusion run"
 [tasks.replay]
 description = "Replay captured tasks using their Git revisions"
 run = "python3 -m lab.replay"
+
+[tasks.corpus]
+description = "Inspect recordings, pack a verified batch or export chat JSONL"
+run = "python3 -m lab.corpus"

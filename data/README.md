@@ -1,0 +1,54 @@
+# Blood development recordings
+
+Each compressed JSONL line captures one task from a clean Git commit through a tested change. The project name identifies a repository under [OneNoted](https://github.com/OneNoted). `base` and `head` give the two commits. Keep those fields when you build a split so a project's later work cannot leak into its own evaluation.
+
+## Inspect or convert
+
+From the repository root, use Python 3.11 or newer. These two commands only read the recordings. They work without a compiler or network connection.
+
+```sh
+python3 -m lab.corpus stats data/*.jsonl.gz
+python3 -m lab.corpus chat data/*.jsonl.gz > training.jsonl
+```
+
+The chat export starts with the task. Each assistant tool call has a function name, a JSON argument string and a matching tool response. The final assistant message summarizes the change. The converter keeps failed attempts. It leaves out commit IDs, digests and the final answer until the work is done. To train on tool use, supervise the assistant messages and mask observations and prompts according to your trainer's chat template.
+
+An episode records the commands issued through the [recorder](../RECORDING.md). It represents source changes between those commands as patches. An editor can make several changes between observations. A recording covers the resulting edits, selected reads and program executions. It omits private conversations, hidden reasoning, unrelated shell commands and editor keystrokes.
+
+## Replay
+
+Run only recordings you trust. Replay executes Blood programs with the permissions of your account. Use a disposable environment for independent verification.
+
+```sh
+mise install
+mise run corpus -- fetch data/*.jsonl.gz
+mise run replay -- data/*.jsonl.gz
+```
+
+Fetch clones the referenced GitHub repositories into `projects/` and fetches `main` for existing clones. It leaves your checked-out branches untouched. Use `--projects PATH` on both commands to put the repositories elsewhere.
+
+Replay reads the pinned Git objects into an empty temporary directory for each task. Every recorded observation, including a failed command, must match. Replay compares the final sources with the submitted Git tree, then runs the checker and full test suite again. Transfusion must report at least one passing test and no failures.
+
+## Action reference
+
+| Function | Arguments | Result |
+| --- | --- | --- |
+| `list` | None | Sorted project file paths |
+| `read` | `path`, inclusive one-based `start` and `end` | Numbered text or an error |
+| `find` | Literal `query` | First 40 matching lines and total match count |
+| `create` | `path`, `text` | Created path |
+| `edit` | `path`, ascending `hunks` with `line`, `old` and `new` | Changed path |
+| `remove` | `path`, previous content as `old` | Removed path |
+| `check`, `test`, `run` | Optional `args` list | Exit status, stdout, stderr and test names for a suite |
+
+Hunks use one-based line numbers in the pre-edit file. Apply them from the bottom up and check the old text before replacing it. Binary fixture content uses an object with a `base64` field. The initial and final digests cover a sorted compact JSON map of the recorded files encoded as UTF-8. Version 1 covers Blood source and the manifest. Version 2 also covers examples and fixtures.
+
+## Build a batch
+
+Review the inputs for private information before publishing. The packer checks direct Git parentage and reachability from the local `origin/main` reference. Fetch the latest branch first. The packer rejects duplicate commits or task descriptions, replays every row and refuses to overwrite an existing batch.
+
+```sh
+python3 -m lab.corpus pack --output local.jsonl.gz runs/live/blood-spruce/*.json
+```
+
+Supply one `--previous PATH` per earlier batch when checking new recordings for duplicates. Keep one task per line. A count of actions, tests, release pairs or possible future tasks would overstate the number of development sessions.

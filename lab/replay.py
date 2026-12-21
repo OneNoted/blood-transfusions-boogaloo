@@ -1,4 +1,5 @@
 import argparse
+import gzip
 import io
 import json
 import re
@@ -87,6 +88,19 @@ def verify(row, projects):
         return replay(row, projects, Path(work))
 
 
+def records(path):
+    if path.name == "active.json":
+        return
+    if path.name.endswith(".jsonl.gz"):
+        with gzip.open(path, "rt", encoding="utf-8") as stream:
+            yield from map(json.loads, stream)
+    elif path.suffix == ".jsonl":
+        with path.open(encoding="utf-8") as stream:
+            yield from map(json.loads, stream)
+    else:
+        yield json.loads(path.read_bytes())
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Replay project actions in fresh directories"
@@ -96,18 +110,10 @@ def main():
     args = parser.parse_args()
     total = 0
     for path in args.files:
-        if path.name == "active.json":
-            continue
-        with path.open() as stream:
-            rows = (
-                map(json.loads, stream)
-                if path.suffix == ".jsonl"
-                else [json.load(stream)]
-            )
-            for row in rows:
-                count = verify(row, args.projects)
-                total += 1
-                print(f"{row['project']} {row['head'][:10]} {count} tests passed")
+        for row in records(path):
+            count = verify(row, args.projects)
+            total += 1
+            print(f"{row['project']} {row['head'][:10]} {count} tests passed")
     if total == 0:
         parser.error("No completed tasks")
     print(f"Replayed {total} tasks")

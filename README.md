@@ -12,13 +12,13 @@ A collection of standalone [Blood](https://github.com/anomalyco/blood) projects 
 | [Nightjar](https://github.com/OneNoted/blood-nightjar) | Plan step-free journeys on GTFS timetables with overnight services and arrival deadlines |
 | [Optic](https://github.com/OneNoted/blood-optic) | Produce PNG images from a raster surface |
 | [Quarry](https://github.com/OneNoted/blood-quarry) | Import CSV into a persistent SQL database, inspect query plans and run window functions |
-| [Soundloom](https://github.com/OneNoted/blood-soundloom) | Sequence music in the [offline WebAssembly studio](https://github.com/OneNoted/blood-soundloom/releases/download/v0.6.0/soundloom.html) and export WAV and MIDI |
+| [Soundloom](https://github.com/OneNoted/blood-soundloom) | Sequence music in the [offline WebAssembly studio](https://github.com/OneNoted/blood-soundloom/releases/download/v0.7.0/session.html) and export WAV and MIDI |
 | [Spruce](https://github.com/OneNoted/blood-spruce) | Compile scripts with lexical scopes and loops to bytecode, disassemble them and run them on a stack machine |
 | [Strata](https://github.com/OneNoted/blood-strata) | Record telemetry on simulated SPI NOR flash and recover a filesystem after power loss |
 
 Clone any project and run `mise install` and `mise run test` from its root. The [Quarry releases](https://github.com/OneNoted/blood-quarry/tags), for example, let you check out a working database before and after the planner landed. Look in `docs/releases/` for examples and compatibility notes.
 
-[Record and replay a development task](RECORDING.md) to capture a change against a specific Git revision.
+[Download the recordings and export chat JSONL](data/README.md) or [record a development task](RECORDING.md) against a specific Git revision.
 
 ## Check the verifier
 

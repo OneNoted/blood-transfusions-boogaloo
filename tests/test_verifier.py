@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from lab.blood import BINARY as BLOOD
+from lab.blood import binary
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,7 +20,7 @@ class VerifierTest(unittest.TestCase):
     def blood(self, *args):
         env = {k: v for k, v in os.environ.items() if not k.startswith("BLOOD_")}
         return subprocess.run(
-            [BLOOD, *args],
+            [binary(), *args],
             cwd=self.root,
             env=env,
             text=True,
