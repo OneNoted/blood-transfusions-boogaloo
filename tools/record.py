@@ -38,6 +38,10 @@ def observe(state, root, action):
 
 
 def record(root, op, *args):
+    if op in ("start", "finish") and (
+        len(args) != 1 or args[0].strip().lower() in {"", "undefined", "null"}
+    ):
+        raise ValueError(f"{op} needs one quoted task description")
     directory = ROOT / "runs/live" / root.name
     active = directory / "active.json"
     head = git("rev-parse", "HEAD")

@@ -9,6 +9,7 @@ from unittest.mock import patch
 from lab import blood
 from lab.operations import changes, digest, execute, sources
 from lab.replay import verify
+from tools.record import record
 
 
 class RecordingTest(unittest.TestCase):
@@ -18,6 +19,15 @@ class RecordingTest(unittest.TestCase):
         self.projects = Path(work.name)
         self.root = self.projects / "blood-example"
         shutil.copytree(blood.ROOT / "tests/departures", self.root)
+
+    def test_missing_descriptions_do_not_create_or_advance_a_record(self):
+        for op in ("start", "finish"):
+            for args in [(), (" ",), ("undefined",), ("two", "arguments")]:
+                with (
+                    self.subTest(op=op, args=args),
+                    self.assertRaisesRegex(ValueError, "description"),
+                ):
+                    record(self.root, op, *args)
 
     def test_skip_environment_cannot_hide_a_test(self):
         with patch.dict(os.environ, {"BLOOD_TEST_SKIP": "minute", "BLOOD_QUIET": "1"}):
