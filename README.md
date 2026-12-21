@@ -6,12 +6,15 @@ A collection of standalone [Blood](https://github.com/anomalyco/blood) projects 
 
 | Project | What you can do |
 | --- | --- |
-| [Firefly](https://github.com/OneNoted/blood-firefly) | Assemble a program and step through a 16-bit computer with a cycle budget |
-| [Nightjar](https://github.com/OneNoted/blood-nightjar) | Resolve service times that run past midnight and cross calendar years |
+| [Cartograph](https://github.com/OneNoted/blood-cartograph) | Sail the Wick Isles, trade cargo and plan a voyage around shifting tides |
+| [Firefly](https://github.com/OneNoted/blood-firefly) | Assemble guest programs, boot a preemptive kernel on a simulated 16-bit CPU and inspect device waveforms |
+| [Galley](https://github.com/OneNoted/blood-galley) | Typeset multipage PDF reports and subset a TrueType font |
+| [Nightjar](https://github.com/OneNoted/blood-nightjar) | Plan step-free journeys on GTFS timetables with overnight services and arrival deadlines |
+| [Optic](https://github.com/OneNoted/blood-optic) | Produce PNG images from a raster surface |
 | [Quarry](https://github.com/OneNoted/blood-quarry) | Import CSV into a persistent SQL database, inspect query plans and run window functions |
-| [Soundloom](https://github.com/OneNoted/blood-soundloom) | Sequence music in an offline WebAssembly studio and export WAV and MIDI |
-| [Spruce](https://github.com/OneNoted/blood-spruce) | Compile expressions to bytecode and run them on a checked stack machine |
-| [Strata](https://github.com/OneNoted/blood-strata) | Record telemetry on simulated NOR flash and recover a filesystem after power loss |
+| [Soundloom](https://github.com/OneNoted/blood-soundloom) | Sequence music in the [offline WebAssembly studio](https://github.com/OneNoted/blood-soundloom/releases/download/v0.6.0/soundloom.html) and export WAV and MIDI |
+| [Spruce](https://github.com/OneNoted/blood-spruce) | Compile scripts with lexical scopes and loops to bytecode, disassemble them and run them on a stack machine |
+| [Strata](https://github.com/OneNoted/blood-strata) | Record telemetry on simulated SPI NOR flash and recover a filesystem after power loss |
 
 Clone any project and run `mise install` and `mise run test` from its root. The [Quarry releases](https://github.com/OneNoted/blood-quarry/tags), for example, let you check out a working database before and after the planner landed. Look in `docs/releases/` for examples and compatibility notes.
 
