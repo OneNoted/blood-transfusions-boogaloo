@@ -1,0 +1,8 @@
+/.audit/
+/.work/
+/.tools/
+/projects/
+/runs/
+/exports/
+__pycache__/
+*.pyc

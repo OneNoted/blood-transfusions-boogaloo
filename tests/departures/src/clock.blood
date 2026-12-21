@@ -1,0 +1,20 @@
+namespace transfer
+
+fn departure(ready: u64, headway: u64) -> u64 {
+    ready + (headway - ready % headway) % headway
+}
+
+test "catch a departure at the exact minute" {
+    assert departure(60, 10) == 60
+}
+
+test "wait for the next departure between trains" {
+    assert departure(61, 10) == 70
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.SystemStdio } {
+        std.sys.Stdio.println("Next train at minute ${departure(61, 10)}")
+        0u8
+    }
+}
