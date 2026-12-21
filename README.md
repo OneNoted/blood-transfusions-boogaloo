@@ -4,12 +4,16 @@ A collection of standalone [Blood](https://github.com/anomalyco/blood) projects 
 
 ## Projects
 
-| Project | Try it with |
+| Project | What you can do |
 | --- | --- |
-| [Nightjar](https://github.com/OneNoted/blood-nightjar) | A rail service that runs past midnight |
-| [Quarry](https://github.com/OneNoted/blood-quarry) | SQL queries over quoted CSV records |
-| [Soundloom](https://github.com/OneNoted/blood-soundloom) | A text score rendered to WAV or MIDI |
-| [Strata](https://github.com/OneNoted/blood-strata) | An interrupted NOR flash write |
+| [Firefly](https://github.com/OneNoted/blood-firefly) | Assemble a program and step through a 16-bit computer with a cycle budget |
+| [Nightjar](https://github.com/OneNoted/blood-nightjar) | Resolve service times that run past midnight and cross calendar years |
+| [Quarry](https://github.com/OneNoted/blood-quarry) | Import CSV into a persistent SQL database, inspect query plans and run window functions |
+| [Soundloom](https://github.com/OneNoted/blood-soundloom) | Sequence music in an offline WebAssembly studio and export WAV and MIDI |
+| [Spruce](https://github.com/OneNoted/blood-spruce) | Compile expressions to bytecode and run them on a checked stack machine |
+| [Strata](https://github.com/OneNoted/blood-strata) | Record telemetry on simulated NOR flash and recover a filesystem after power loss |
+
+Clone any project and run `mise install` and `mise run test` from its root. The [Quarry releases](https://github.com/OneNoted/blood-quarry/tags), for example, let you check out a working database before and after the planner landed. Look in `docs/releases/` for examples and compatibility notes.
 
 [Record and replay a development task](RECORDING.md) to capture a change against a specific Git revision.
 
