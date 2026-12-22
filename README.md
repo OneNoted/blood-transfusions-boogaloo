@@ -29,7 +29,7 @@ The second command combines all projects. Keep that export separate from the tra
 
 Download an HTML file and open it locally. Each demo works offline.
 
-- [Apogee](https://github.com/OneNoted/blood-apogee/releases/download/v0.6.0/apogee.html) puts you in the cockpit of a mountain courier. Pick First ferry in a WebGL 2 browser. Choose Fly along, then Race this log after landing. The blue courier follows the exact flight you watched. Take a shorter line into the first ring and check the split timer.
+- [Apogee](https://github.com/OneNoted/blood-apogee/releases/download/v0.7.0/apogee.html) puts you in the cockpit of a mountain courier. Pick First ferry in a WebGL 2 browser. Turn on the speaker for two taps when it’s time to brake. Choose Fly along, then Race this log after landing. The blue courier follows the exact flight you watched. Take a shorter line into the first ring and check the split timer.
 - [Farad](https://github.com/OneNoted/blood-farad/releases/download/v0.9.0/farad.html) opens ten circuit studies. Move the cursors over a voltage peak, compare the curves and export the measurements as CSV or the plot as SVG.
 - [Cartograph](https://github.com/OneNoted/blood-cartograph/releases/download/v0.7.0/cartograph.html) puts you in charge of a trading ship in the Wick Isles. Try the guided first voyage on chart 17 and turn on the harbor bells.
 - [Bracken Bay](https://github.com/OneNoted/blood-nightjar/releases/download/v0.12.0/bracken.html) lets you compare journeys during a signal fault, lift outage or high winds. Open Compare holds, choose Delays and change the Island shift delay from 30 to 31 seconds to see who misses the ferry.
@@ -41,9 +41,13 @@ Download an HTML file and open it locally. Each demo works offline.
 - [Night Ferry](https://github.com/OneNoted/blood-soundloom/releases/download/v0.16.0/arranger.html) opens a six-track arrangement. Listen to the [original mix](https://github.com/OneNoted/blood-soundloom/releases/download/v0.15.0/night-ferry.wav), then change the fades or solo a part.
 - [Glass House](https://github.com/OneNoted/blood-soundloom/releases/download/v0.22.0/player.html) follows an original duet on the page. Slow down a passage, mute a voice or loop it with a metronome. Download the [printable scores](https://github.com/OneNoted/blood-soundloom/releases/tag/v0.21.0) to play along.
 
+Search the [Blood source library](https://github.com/OneNoted/blood-lantern/releases/download/v0.9.0/library.html) across 2,207 files from 18 projects. Try `def:main` to see the entry points or `def:operand` to read the parser that handled your query. The [file list](https://github.com/OneNoted/blood-lantern/releases/download/v0.9.0/sources.json) gives the Git revision and digest for each source.
+
 Search [Blood bookshelf](https://github.com/OneNoted/blood-lantern/releases/download/v0.7.0/bookshelf.html) for `firmware OR "reverse debugger"` to find examples across 215 READMEs and release notes from 17 projects. Lantern shows the original line and explains how it ranked the result.
 
 To see how a project evolved, open Lode’s [Firefly history](https://github.com/OneNoted/blood-lode/releases/download/v0.7.0/Firefly.html) or [Spruce history](https://github.com/OneNoted/blood-lode/releases/download/v0.7.0/Spruce.html). Each has 98 commits. The larger [Soundloom](https://github.com/OneNoted/blood-lode/releases/download/v0.12.0/Soundloom.html) and [Kestrel](https://github.com/OneNoted/blood-lode/releases/download/v0.12.0/Kestrel.html) histories cover 261 and 143 commits respectively. Pick a tag to read its source and compare it with the previous release. Some lines are masked in these previews.
+
+For a look inside a disk, open [Atoll’s sector map](https://github.com/OneNoted/blood-atoll/releases/download/v0.12.0/buoy.html). Find `START.TXT` at sector 64 and inspect the station number at byte 32,775.
 
 For an embedded project, boot [two 2 KiB disks](https://github.com/OneNoted/blood-firefly/releases/tag/v0.12.0) on Firefly to sample a signal or run a glider. A third disk runs a [two-axis plotter](https://github.com/OneNoted/blood-firefly/releases/tag/v0.17.0) that draws a sailboat. The [Kestrel controller](https://github.com/OneNoted/blood-kestrel/releases/tag/v0.18.0) includes an ELF file, a debugger session and two waveforms for the simulated RISC-V board.
 
@@ -56,11 +60,14 @@ For a print project, Galley typeset [The Last Crossing](https://github.com/OneNo
 | [Apogee](https://github.com/OneNoted/blood-apogee) | Fly a twin-rotor courier around six mountain stations and plan a route with the flight director |
 | [Atoll](https://github.com/OneNoted/blood-atoll) | Repack FAT12, FAT16 and FAT32 volumes, compare files across formats and recover orphaned clusters |
 | [Cartograph](https://github.com/OneNoted/blood-cartograph) | Sail the Wick Isles, trade cargo and plan a voyage around shifting tides |
+| [Etch](https://github.com/OneNoted/blood-etch) | Lay out a two-layer circuit board, draw both sides and check continuity and spacing |
 | [Farad](https://github.com/OneNoted/blood-farad) | Plot filter response, simulate switching transients and compare measurements with ngspice |
 | [Firefly](https://github.com/OneNoted/blood-firefly) | Compile Wick programs, boot a preemptive kernel on a simulated 16-bit CPU and inspect device waveforms |
 | [Folio](https://github.com/OneNoted/blood-folio) | Edit a budget in the browser, recalculate dependent formulas and exchange workbooks with LibreOffice |
+| [Fulcrum](https://github.com/OneNoted/blood-fulcrum) | Measure contact points and penetration for rotated boxes and circular bodies |
 | [Galley](https://github.com/OneNoted/blood-galley) | Typeset books with footnotes, subset TrueType fonts and impose folded print sheets |
-| [Hearth](https://github.com/OneNoted/blood-hearth) | Inspect WebAssembly files, trace imports and disassemble integer instructions at their exact byte offsets |
+| [Groove](https://github.com/OneNoted/blood-groove) | Read FLAC frames, decode a sample range and compare lossless encodings |
+| [Hearth](https://github.com/OneNoted/blood-hearth) | Inspect WebAssembly binaries, validate integer functions and step through branches, loops and calls |
 | [Kestrel](https://github.com/OneNoted/blood-kestrel) | Link C and RISC-V assembly, boot from flash and debug firmware on a simulated RV32IMC machine |
 | [Lantern](https://github.com/OneNoted/blood-lantern) | Search a local collection for phrases, filter by path or line and inspect how each match was ranked |
 | [Lode](https://github.com/OneNoted/blood-lode) | Read packed Git history, compare releases offline and trace individual lines across file renames |
@@ -68,6 +75,7 @@ For a print project, Galley typeset [The Last Crossing](https://github.com/OneNo
 | [Optic](https://github.com/OneNoted/blood-optic) | Render vector scenes, composite in linear light and encode still or animated PNGs |
 | [Quarry](https://github.com/OneNoted/blood-quarry) | Import CSV into a persistent SQL database, inspect query plans and run window functions |
 | [Rivet](https://github.com/OneNoted/blood-rivet) | Design a mechanism, check clearances in a [section drawing](https://github.com/OneNoted/blood-rivet/releases/tag/v0.6.0) and export a [STEP assembly](https://github.com/OneNoted/blood-rivet/releases/tag/v0.12.0) |
+| [Shuttle](https://github.com/OneNoted/blood-shuttle) | Compile a grammar into a scanner and parsing tables and inspect syntax trees and conflicts |
 | [Soundloom](https://github.com/OneNoted/blood-soundloom) | Write a score, [rehearse a waltz](https://github.com/OneNoted/blood-soundloom/releases/download/v0.28.0/play.html), arrange stems and export WAV and MIDI |
 | [Spruce](https://github.com/OneNoted/blood-spruce) | Compile scripts, [rewind a payment in Neovim](https://github.com/OneNoted/blood-spruce/blob/v0.10.0/docs/releases/v0.10.0.md) and refactor through a [language server](https://github.com/OneNoted/blood-spruce/blob/v0.8.0/docs/releases/v0.8.0.md) |
 | [Strata](https://github.com/OneNoted/blood-strata) | Record telemetry on simulated SPI NOR flash and recover a filesystem after power loss |
