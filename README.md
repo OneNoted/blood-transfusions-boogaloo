@@ -26,10 +26,11 @@ The second command combines all projects. Keep that export separate from the tra
 
 ## Try a project
 
-Download an HTML file and open it locally. All eight work offline.
+Download an HTML file and open it locally. Each demo works offline.
 
 - [Cartograph](https://github.com/OneNoted/blood-cartograph/releases/download/v0.7.0/cartograph.html) puts you in charge of a trading ship in the Wick Isles. Try the guided first voyage on chart 17 and turn on the harbor bells.
-- [Bracken Bay](https://github.com/OneNoted/blood-nightjar/releases/download/v0.11.0/bracken.html) lets you compare journeys during a signal fault, lift outage or high winds. Compare the passengers who make their connections when you hold a ferry with those who miss a deadline.
+- [Bracken Bay](https://github.com/OneNoted/blood-nightjar/releases/download/v0.12.0/bracken.html) lets you compare journeys during a signal fault, lift outage or high winds. Open Compare holds, choose Delays and change the Island shift delay from 30 to 31 seconds to see who misses the ferry.
+- [Meridian](https://github.com/OneNoted/blood-rivet/releases/download/v0.9.0/Meridian.html) is a twelve-hour clock. Take apart the 23 pieces and follow the two pairs of gears that drive the hands.
 - [Rivet gearbox](https://github.com/OneNoted/blood-rivet/releases/download/v0.8.0/reducer.html) lets you run a geared mechanism and inspect it in section. In the [arm study](https://github.com/OneNoted/blood-rivet/releases/download/v0.8.0/arm-review.html), click a red point on the pen trail to see two axles collide.
 - [Optic Darkroom](https://github.com/OneNoted/blood-optic/releases/download/v0.7.0/studio.html) lets you grade photos and export PNGs.
 - [Soundloom Studio](https://github.com/OneNoted/blood-soundloom/releases/download/v0.13.0/session.html) opens a tracker with a sampler and MIDI export.
@@ -46,7 +47,9 @@ For a print project, Galley typeset [The Last Crossing](https://github.com/OneNo
 | --- | --- |
 | [Apogee](https://github.com/OneNoted/blood-apogee) | Fly a twin-rotor courier around six mountain stations and plan a route with the flight director |
 | [Cartograph](https://github.com/OneNoted/blood-cartograph) | Sail the Wick Isles, trade cargo and plan a voyage around shifting tides |
+| [Farad](https://github.com/OneNoted/blood-farad) | Calculate voltages, resistance and power dissipation in a loaded voltage divider |
 | [Firefly](https://github.com/OneNoted/blood-firefly) | Compile Wick programs, boot a preemptive kernel on a simulated 16-bit CPU and inspect device waveforms |
+| [Folio](https://github.com/OneNoted/blood-folio) | Evaluate a print shop budget, copy formulas between cells and export a range as CSV |
 | [Galley](https://github.com/OneNoted/blood-galley) | Typeset books with footnotes, subset TrueType fonts and impose folded print sheets |
 | [Kestrel](https://github.com/OneNoted/blood-kestrel) | Link C and RISC-V assembly, boot from flash and debug firmware on a simulated RV32IMC machine |
 | [Nightjar](https://github.com/OneNoted/blood-nightjar) | Plan step-free journeys on GTFS timetables with overnight services and arrival deadlines |
