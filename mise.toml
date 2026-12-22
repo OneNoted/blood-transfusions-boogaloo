@@ -31,3 +31,7 @@ run = "python3 -m lab.dataset"
 [tasks.benchmark]
 description = "Prepare and grade coding exercises from held-out projects"
 run = "python3 -m lab.benchmark"
+
+[tasks.session]
+description = "Drive a held-out task over JSON lines with the same tools as the training data"
+run = "python3 -m lab.session"

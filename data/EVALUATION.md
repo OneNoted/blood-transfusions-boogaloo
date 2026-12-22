@@ -23,6 +23,28 @@ mise run benchmark -- grade bench-512.zip blood-nightjar-0fe0b89b3e45 runs/stop-
 
 The original program should fail this command. A correct submission exits with status zero and prints a JSON object with `passed` set to true and a test count. The grader copies implementation files into a fresh directory, restores the recorded tests, manifest and data files, and runs both `check` and `test`. It checks that all expected test names ran, including repeated names. Changes to `_tests.blood` files in the candidate directory have no effect on grading.
 
+## Use the training tools
+
+The session driver starts one case and accepts assistant messages over standard input. It runs the same nine functions that appear in the training archive. It makes no model requests. Run it in an isolated environment if you are evaluating model output. In particular, `run`, `test` and the final grade can execute submitted code.
+
+```sh
+mise run session -- bench-512.zip blood-nightjar-0fe0b89b3e45 runs/interactive --with-tests
+```
+
+The first line on standard output contains `messages` and `tools`. Send those two fields to your inference client. For a manual trial, enter one line at a time.
+
+```jsonl
+{"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"list","arguments":"{}"}}]}
+{"role":"assistant","tool_calls":[{"id":"c2","type":"function","function":{"name":"test","arguments":"{}"}}]}
+{"role":"assistant","content":"I left the original implementation unchanged."}
+```
+
+The first two replies contain tool messages. Append each assistant message and the returned `messages` to the conversation. Function arguments and tool results are JSON strings, exactly as they are in the training archive. Several calls in one message run in order. A bad call envelope returns an `error` before any call in the message runs. Incorrect function arguments and edits that fail to match return a tool observation so the model can try again.
+
+A final answer ends the attempt. The last line has `calls` and `grade`. The example above should produce `grade.passed` equal to false. Check that field to score an attempt. A process that reaches a grade exits successfully even when the answer fails. Closing the pipe before an answer produces no grade. Use a fresh directory to try again.
+
+The default limit is 128 tool calls. Use `--max-calls` to set the budget for your evaluation. A request over budget leaves the files untouched. The driver includes examples and fixtures in searches, as in version 2 recordings. To reproduce an older recording's exact file view, use the [replay command](README.md#replay).
+
 ## Run an evaluation
 
 | Split | Project | Exercises |

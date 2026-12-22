@@ -1,6 +1,7 @@
 import argparse
 import io
 import json
+import subprocess
 import tempfile
 import zipfile
 from collections import Counter
@@ -179,7 +180,10 @@ def grade(bundle, task, solution):
             raise ValueError("Candidate contains a linked file")
         if production(relative) and path.is_file():
             active[relative] = path.read_bytes()
-    result = examine(active)
+    try:
+        result = examine(active)
+    except subprocess.TimeoutExpired:
+        return {"passed": False, "stage": "timeout"}
     if result["passed"] and not Counter(expected) <= Counter(result["tests"]):
         return {
             "passed": False,

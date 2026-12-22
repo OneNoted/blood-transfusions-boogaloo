@@ -89,6 +89,8 @@ def edit(files, action):
             raise ValueError(f"Changed file: {path}")
         del files[path]
     elif action["op"] == "edit":
+        if not isinstance(files[path], str):
+            raise ValueError("Binary files require remove and create")
         lines = files[path].splitlines(True)
         end = len(lines)
         for hunk in reversed(action["hunks"]):
