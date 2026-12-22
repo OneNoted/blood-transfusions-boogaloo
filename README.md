@@ -23,14 +23,14 @@ The second command combines all projects. Keep that export separate from the tra
 
 ## Evaluate a model
 
-[Download 82 coding exercises](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/benchmark-0002/bench-512.zip) from the held-out projects. Each starts at an earlier Git revision. A separate grader restores the new tests and accepts any implementation that passes the required suite. Use the [JSON lines driver](data/EVALUATION.md#use-the-training-tools) to connect the same nine tools to a model. See the [walkthrough](data/EVALUATION.md) for a GTFS example and instructions for keeping solutions out of the model's context.
+[Download 107 coding exercises](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/benchmark-0005/bench-1280.zip) from the held-out projects. Each starts at an earlier Git revision. A separate grader restores the new tests and accepts any implementation that passes the required suite. Use the [JSON lines driver](data/EVALUATION.md#use-the-training-tools) to connect the same nine tools to a model. See the [walkthrough](data/EVALUATION.md) for a GTFS example and instructions for keeping solutions out of the model's context.
 
 ## Try a project
 
 Download an HTML file and open it locally. Each demo works offline.
 
 - [Apogee](https://github.com/OneNoted/blood-apogee/releases/download/v0.7.0/apogee.html) puts you in the cockpit of a mountain courier. Pick First ferry in a WebGL 2 browser. Turn on the speaker for two taps when it’s time to brake. Choose Fly along, then Race this log after landing. The blue courier follows the exact flight you watched. Take a shorter line into the first ring and check the split timer.
-- [Farad](https://github.com/OneNoted/blood-farad/releases/download/v0.9.0/farad.html) opens ten circuit studies. Move the cursors over a voltage peak, compare the curves and export the measurements as CSV or the plot as SVG.
+- [Farad](https://github.com/OneNoted/blood-farad/releases/download/v0.12.0/farad.html) opens 16 circuit studies. In the stocked filter, open Limits to find the tightest constraint. Move the cursors over a voltage peak, compare the curves and export the measurements as CSV or the plot as SVG.
 - [Cartograph](https://github.com/OneNoted/blood-cartograph/releases/download/v0.7.0/cartograph.html) puts you in charge of a trading ship in the Wick Isles. Try the guided first voyage on chart 17 and turn on the harbor bells.
 - [Bracken Bay](https://github.com/OneNoted/blood-nightjar/releases/download/v0.12.0/bracken.html) lets you compare journeys during a signal fault, lift outage or high winds. Open Compare holds, choose Delays and change the Island shift delay from 30 to 31 seconds to see who misses the ferry.
 - [Thistle](https://github.com/OneNoted/blood-rivet/releases/download/v0.13.0/Thistle.html) turns a crank into a 36 mm linear stroke. The [drawing set](https://github.com/OneNoted/blood-rivet/releases/tag/v0.13.0) includes a section, a pressure angle plot and the assembly in STEP format.
@@ -66,7 +66,7 @@ For a print project, Galley typeset [The Last Crossing](https://github.com/OneNo
 | [Folio](https://github.com/OneNoted/blood-folio) | Edit a budget in the browser, recalculate dependent formulas and exchange workbooks with LibreOffice |
 | [Fulcrum](https://github.com/OneNoted/blood-fulcrum) | Simulate impacts between rotating boxes and disks and inspect the contact forces |
 | [Galley](https://github.com/OneNoted/blood-galley) | Typeset books with footnotes, subset TrueType fonts and impose folded print sheets |
-| [Groove](https://github.com/OneNoted/blood-groove) | Cut and join FLAC at exact samples, reuse compressed frames and rebuild seek tables |
+| [Groove](https://github.com/OneNoted/blood-groove) | Cut and join FLAC at exact samples and [hear the edit](https://github.com/OneNoted/blood-groove/releases/tag/v0.7.0) beside the original |
 | [Hearth](https://github.com/OneNoted/blood-hearth) | Trace WebAssembly from Clang and [compare two Transfusion builds](https://github.com/OneNoted/blood-hearth/blob/v0.4.0/docs/releases/v0.4.0.md) against Node |
 | [Kestrel](https://github.com/OneNoted/blood-kestrel) | Link C and RISC-V assembly, boot from flash and debug firmware on a simulated RV32IMC machine |
 | [Lantern](https://github.com/OneNoted/blood-lantern) | Search a local collection for phrases, filter by path or line and inspect how each match was ranked |
