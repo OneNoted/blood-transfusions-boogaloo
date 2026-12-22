@@ -17,9 +17,15 @@ The second command combines all projects. Keep that export separate from the tra
 
 ## Try a project
 
-Download [Cartograph](https://github.com/OneNoted/blood-cartograph/releases/download/v0.4.0/cartograph.html), [Optic Darkroom](https://github.com/OneNoted/blood-optic/releases/download/v0.7.0/studio.html) or [Soundloom Studio](https://github.com/OneNoted/blood-soundloom/releases/download/v0.13.0/session.html) and open the HTML file in a browser. Each contains a working WebAssembly build and runs offline. For a print example, Galley typeset [The Last Crossing](https://github.com/OneNoted/blood-galley/releases/download/v0.5.0/the-last-crossing.pdf) from [this manuscript](https://github.com/OneNoted/blood-galley/blob/v0.5.0/examples/keeper.gal).
+Download an HTML file and open it locally. All five work offline.
 
-You can also listen to [Night Ferry](https://github.com/OneNoted/blood-soundloom/releases/download/v0.15.0/night-ferry.wav), a six-track arrangement rendered by Soundloom, or print [The Dawn Count](https://github.com/OneNoted/blood-galley/releases/tag/v0.11.0), a bird survey workbook with two reusable field cards.
+- [Cartograph](https://github.com/OneNoted/blood-cartograph/releases/download/v0.5.0/cartograph.html) puts you in charge of a trading ship in the Wick Isles. Check the weather before deciding how much cargo to load.
+- [Bracken Bay](https://github.com/OneNoted/blood-nightjar/releases/download/v0.8.0/bracken.html) lets you compare journeys during a signal fault, lift outage or high winds. Switch on step-free travel to see which stops you can still reach.
+- [Optic Darkroom](https://github.com/OneNoted/blood-optic/releases/download/v0.7.0/studio.html) lets you grade photos and export PNGs.
+- [Soundloom Studio](https://github.com/OneNoted/blood-soundloom/releases/download/v0.13.0/session.html) opens a tracker with a sampler and MIDI export.
+- [Night Ferry](https://github.com/OneNoted/blood-soundloom/releases/download/v0.16.0/arranger.html) opens a six-track arrangement. Listen to the [original mix](https://github.com/OneNoted/blood-soundloom/releases/download/v0.15.0/night-ferry.wav), then change the fades or solo a part.
+
+For a print project, Galley typeset [The Last Crossing](https://github.com/OneNoted/blood-galley/releases/download/v0.5.0/the-last-crossing.pdf) from [this manuscript](https://github.com/OneNoted/blood-galley/blob/v0.5.0/examples/keeper.gal). [The Small Archive](https://github.com/OneNoted/blood-galley/releases/tag/v0.13.0) includes an interactive workbook and a version for duplex printing.
 
 ## Projects
 
@@ -28,15 +34,24 @@ You can also listen to [Night Ferry](https://github.com/OneNoted/blood-soundloom
 | [Cartograph](https://github.com/OneNoted/blood-cartograph) | Sail the Wick Isles, trade cargo and plan a voyage around shifting tides |
 | [Firefly](https://github.com/OneNoted/blood-firefly) | Compile Wick programs, boot a preemptive kernel on a simulated 16-bit CPU and inspect device waveforms |
 | [Galley](https://github.com/OneNoted/blood-galley) | Typeset books with footnotes, subset TrueType fonts and impose folded print sheets |
-| [Kestrel](https://github.com/OneNoted/blood-kestrel) | Assemble and link RISC-V objects with C, then run them on a simulated RV32IM machine |
+| [Kestrel](https://github.com/OneNoted/blood-kestrel) | Link C and RISC-V assembly, boot from flash and debug firmware on a simulated RV32IMC machine |
 | [Nightjar](https://github.com/OneNoted/blood-nightjar) | Plan step-free journeys on GTFS timetables with overnight services and arrival deadlines |
 | [Optic](https://github.com/OneNoted/blood-optic) | Render vector scenes, composite in linear light and encode still or animated PNGs |
 | [Quarry](https://github.com/OneNoted/blood-quarry) | Import CSV into a persistent SQL database, inspect query plans and run window functions |
-| [Soundloom](https://github.com/OneNoted/blood-soundloom) | Edit a sampled instrument, arrange songs and crossfades, then export WAV and MIDI |
-| [Spruce](https://github.com/OneNoted/blood-spruce) | Compile scripts to bytecode, capture variables in closures and profile recursive calls |
+| [Rivet](https://github.com/OneNoted/blood-rivet) | Adjust a parametric profile, extrude a solid and check the exported STL in Blender |
+| [Soundloom](https://github.com/OneNoted/blood-soundloom) | Write a score, check the voice leading, arrange stems and export WAV and MIDI |
+| [Spruce](https://github.com/OneNoted/blood-spruce) | Compile scripts to bytecode, profile recursive functions and transform JSON records |
 | [Strata](https://github.com/OneNoted/blood-strata) | Record telemetry on simulated SPI NOR flash and recover a filesystem after power loss |
 
 Clone any project and review its `mise.toml`. From its root, run `mise trust`, `mise install` and `mise run test`. The [Quarry releases](https://github.com/OneNoted/blood-quarry/tags), for example, let you check out a working database before and after the planner landed. Look in `docs/releases/` for examples and compatibility notes.
+
+For a pipeline that connects two projects, check out Quarry and Spruce in sibling directories. From Spruce, run the following command after installing both packages.
+
+```sh
+(cd ../blood-quarry && mise run run -- --json 'select id,region,units from orders order by id' examples/orders.csv) | mise run run -- filter examples/dispatch.spr -
+```
+
+Quarry reads four CSV rows. The [Spruce script](https://github.com/OneNoted/blood-spruce/blob/v0.5.0/examples/dispatch.spr) counts 33 shipped units across three regions and keeps order 3 pending because its quantity is missing.
 
 [Download the recordings and export chat JSONL](data/README.md) or [record a development task](RECORDING.md) against a specific Git revision.
 
