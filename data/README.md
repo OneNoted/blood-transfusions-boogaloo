@@ -15,6 +15,24 @@ The chat export starts with the task. Each assistant tool call has a function na
 
 An episode records the commands issued through the [recorder](../RECORDING.md). It represents source changes between those commands as patches. An editor can make several changes between observations. A recording covers the resulting edits, selected reads and program executions. It omits private conversations, hidden reasoning, unrelated shell commands and editor keystrokes.
 
+## Hold out entire projects
+
+The change in one task can become the starting point for the next. To evaluate on unseen projects, keep a repository's entire history in a single split. Use Python 3.11 or newer from the repository root.
+
+```sh
+python3 -m lab.dataset --validation blood-galley --test blood-nightjar --output blood.zip data/*.jsonl.gz
+```
+
+This puts every Galley task in validation and every Nightjar task in test. The remaining projects form the training set. Repeat either flag to reserve more projects. The builder rejects unknown names, overlapping groups, duplicate tasks and identical edit sequences across groups. It refuses to overwrite a file.
+
+Unzip the archive and load `train.jsonl`, `validation.jsonl` or `test.jsonl`. Each line contains a conversation and nine function definitions. Only the assistant messages should contribute to the supervised loss. The tool responses provide context. Choose a chat template that supports function calls and JSON arguments.
+
+The recorder verifies each change at submission. When the preceding two calls already performed the same successful check and test with identical results, this export keeps one pair. It preserves failed commands and intervening edits. The regular `lab.corpus chat` command retains every recorded call.
+
+`manifest.json` lists the projects, counts and SHA-256 digest of each JSONL file. `index.jsonl` maps each one-based line number within a split to its repository and commits. Its per-line digest and byte length exclude the trailing newline. Compare `source_calls` with `calls` to see which examples had a duplicate verification pair. The index stays outside the model input.
+
+To rebuild the same splits after adding data, keep the same project assignments and pass all the original batches as well. Loading the full chat export into training would put held-out tasks back into the training set.
+
 ## Replay
 
 Run only recordings you trust. Replay executes Blood programs with the permissions of your account. Use a disposable environment for independent verification. Review [mise.toml](../mise.toml) before trusting the checkout.

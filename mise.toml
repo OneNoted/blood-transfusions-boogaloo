@@ -23,3 +23,7 @@ run = "python3 -m lab.replay"
 [tasks.corpus]
 description = "Inspect recordings, pack a verified batch or export chat JSONL"
 run = "python3 -m lab.corpus"
+
+[tasks.dataset]
+description = "Prepare chat JSONL with entire projects held out for validation and testing"
+run = "python3 -m lab.dataset"

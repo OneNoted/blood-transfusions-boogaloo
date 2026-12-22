@@ -11,9 +11,11 @@ python3 -m lab.corpus stats data/*.jsonl.gz
 python3 -m lab.corpus chat data/*.jsonl.gz > training.jsonl
 ```
 
+For a ready-to-train split with full projects reserved for validation and testing, [build a dataset](data/README.md#hold-out-entire-projects) with a single command. Each training line includes the available tool definitions. You can trace every example back to a Git commit through the archive index.
+
 ## Try a project
 
-Download [Cartograph](https://github.com/OneNoted/blood-cartograph/releases/download/v0.3.0/cartograph.html), [Optic Darkroom](https://github.com/OneNoted/blood-optic/releases/download/v0.7.0/studio.html) or [Soundloom Studio](https://github.com/OneNoted/blood-soundloom/releases/download/v0.13.0/session.html) and open the HTML file in a browser. Each contains a working WebAssembly build and runs offline. For a print example, Galley typeset [The Last Crossing](https://github.com/OneNoted/blood-galley/releases/download/v0.5.0/the-last-crossing.pdf) from [this manuscript](https://github.com/OneNoted/blood-galley/blob/v0.5.0/examples/keeper.gal).
+Download [Cartograph](https://github.com/OneNoted/blood-cartograph/releases/download/v0.4.0/cartograph.html), [Optic Darkroom](https://github.com/OneNoted/blood-optic/releases/download/v0.7.0/studio.html) or [Soundloom Studio](https://github.com/OneNoted/blood-soundloom/releases/download/v0.13.0/session.html) and open the HTML file in a browser. Each contains a working WebAssembly build and runs offline. For a print example, Galley typeset [The Last Crossing](https://github.com/OneNoted/blood-galley/releases/download/v0.5.0/the-last-crossing.pdf) from [this manuscript](https://github.com/OneNoted/blood-galley/blob/v0.5.0/examples/keeper.gal).
 
 ## Projects
 
