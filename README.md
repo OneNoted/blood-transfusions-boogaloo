@@ -4,12 +4,16 @@ A collection of standalone [Blood](https://github.com/anomalyco/blood) projects 
 
 ## Development traces
 
-The [first batch](data/batch-0001.jsonl.gz) contains 256 replayed changes across eight repositories. In 102 of them you can see a command fail before the final test suite passes. Each record links one requirement to a parent commit, observed tool calls, source patches and a tested commit.
+The [first batch](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/tag/traces-0001) contains 256 replayed changes across eight repositories. In 102 of them you can see a command fail before the final test suite passes. Each record links one requirement to a parent commit, observed tool calls, source patches and a tested commit.
 
 ```sh
 python3 -m lab.corpus stats data/*.jsonl.gz
 python3 -m lab.corpus chat data/*.jsonl.gz > training.jsonl
 ```
+
+## Try a project
+
+Download [Cartograph](https://github.com/OneNoted/blood-cartograph/releases/download/v0.3.0/cartograph.html), [Optic Darkroom](https://github.com/OneNoted/blood-optic/releases/download/v0.7.0/studio.html) or [Soundloom Studio](https://github.com/OneNoted/blood-soundloom/releases/download/v0.13.0/session.html) and open the HTML file in a browser. Each contains a working WebAssembly build and runs offline. For a print example, Galley typeset [The Last Crossing](https://github.com/OneNoted/blood-galley/releases/download/v0.5.0/the-last-crossing.pdf) from [this manuscript](https://github.com/OneNoted/blood-galley/blob/v0.5.0/examples/keeper.gal).
 
 ## Projects
 
@@ -17,12 +21,13 @@ python3 -m lab.corpus chat data/*.jsonl.gz > training.jsonl
 | --- | --- |
 | [Cartograph](https://github.com/OneNoted/blood-cartograph) | Sail the Wick Isles, trade cargo and plan a voyage around shifting tides |
 | [Firefly](https://github.com/OneNoted/blood-firefly) | Assemble guest programs, boot a preemptive kernel on a simulated 16-bit CPU and inspect device waveforms |
-| [Galley](https://github.com/OneNoted/blood-galley) | Typeset multipage PDF reports and subset a TrueType font |
+| [Galley](https://github.com/OneNoted/blood-galley) | Typeset books with footnotes, subset TrueType fonts and impose folded print sheets |
+| [Kestrel](https://github.com/OneNoted/blood-kestrel) | Assemble RV32IM instructions into machine code and compare the bytes with Clang |
 | [Nightjar](https://github.com/OneNoted/blood-nightjar) | Plan step-free journeys on GTFS timetables with overnight services and arrival deadlines |
-| [Optic](https://github.com/OneNoted/blood-optic) | Produce PNG images from a raster surface |
+| [Optic](https://github.com/OneNoted/blood-optic) | Render vector scenes, composite in linear light and encode still or animated PNGs |
 | [Quarry](https://github.com/OneNoted/blood-quarry) | Import CSV into a persistent SQL database, inspect query plans and run window functions |
-| [Soundloom](https://github.com/OneNoted/blood-soundloom) | Sequence music in the [offline WebAssembly studio](https://github.com/OneNoted/blood-soundloom/releases/download/v0.7.0/session.html) and export WAV and MIDI |
-| [Spruce](https://github.com/OneNoted/blood-spruce) | Compile scripts with lexical scopes and loops to bytecode, disassemble them and run them on a stack machine |
+| [Soundloom](https://github.com/OneNoted/blood-soundloom) | Edit a sampled instrument, arrange songs and crossfades, then export WAV and MIDI |
+| [Spruce](https://github.com/OneNoted/blood-spruce) | Compile scripts to bytecode, capture variables in closures and profile recursive calls |
 | [Strata](https://github.com/OneNoted/blood-strata) | Record telemetry on simulated SPI NOR flash and recover a filesystem after power loss |
 
 Clone any project and review its `mise.toml`. From its root, run `mise trust`, `mise install` and `mise run test`. The [Quarry releases](https://github.com/OneNoted/blood-quarry/tags), for example, let you check out a working database before and after the planner landed. Look in `docs/releases/` for examples and compatibility notes.
