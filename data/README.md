@@ -75,6 +75,8 @@ mise run corpus -- fetch data/*.jsonl.gz
 mise run replay -- data/*.jsonl.gz
 ```
 
+For a faster check on a machine with spare CPU and memory, try `mise run replay -- --jobs 2 data/*.jsonl.gz`. Replay keeps at most two tasks in flight in this example. Each has its own temporary directory. Reports appear in input order. The same `--jobs` option works with `corpus pack` and leaves the compressed output unchanged. Both commands default to one task at a time.
+
 Fetch clones the referenced GitHub repositories into `projects/` and fetches `main` for existing clones. It leaves your checked-out branches untouched. Use `--projects PATH` on both commands to put the repositories elsewhere.
 
 Replay reads the pinned Git objects into an empty temporary directory for each task. Every recorded observation, including a failed command, must match. Replay compares the final sources with the submitted Git tree, then runs the checker and full test suite again. Transfusion must report at least one passing test and no failures.

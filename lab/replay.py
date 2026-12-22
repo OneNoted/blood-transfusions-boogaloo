@@ -6,6 +6,8 @@ import re
 import subprocess
 import tarfile
 import tempfile
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from . import blood
@@ -102,6 +104,34 @@ def verify(row, projects):
         return replay(row, projects, Path(work))
 
 
+def ordered(work, rows, jobs):
+    if jobs < 1:
+        raise ValueError("The number of jobs must be positive")
+    if jobs == 1:
+        yield from map(work, rows)
+        return
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        pending = deque()
+        for row in rows:
+            pending.append(pool.submit(work, row))
+            if len(pending) == jobs:
+                yield pending.popleft().result()
+        while pending:
+            yield pending.popleft().result()
+
+
+def add_jobs(parser):
+    def positive(text):
+        n = int(text)
+        if n < 1:
+            raise argparse.ArgumentTypeError("The number of jobs must be positive")
+        return n
+
+    parser.add_argument(
+        "--jobs", type=positive, default=1, help="Concurrent replays (default 1)"
+    )
+
+
 def records(path):
     if path.name == "active.json":
         return
@@ -121,13 +151,18 @@ def main():
     )
     parser.add_argument("files", nargs="+", type=Path)
     parser.add_argument("--projects", type=Path, default=blood.ROOT / "projects")
+    add_jobs(parser)
     args = parser.parse_args()
+
+    def run(row):
+        count = verify(row, args.projects)
+        return f"{row['project']} {row['head'][:10]} {count} tests passed"
+
+    rows = (row for path in args.files for row in records(path))
     total = 0
-    for path in args.files:
-        for row in records(path):
-            count = verify(row, args.projects)
-            total += 1
-            print(f"{row['project']} {row['head'][:10]} {count} tests passed")
+    for result in ordered(run, rows, args.jobs):
+        total += 1
+        print(result, flush=True)
     if total == 0:
         parser.error("No completed tasks")
     print(f"Replayed {total} tasks")

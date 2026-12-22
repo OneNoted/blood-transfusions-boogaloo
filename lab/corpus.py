@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 from . import blood
-from .replay import records, verify
+from .replay import add_jobs, ordered, records, verify
 
 PRIVATE = re.compile(
     r"/(?:home|Users|tmp|var/tmp|run/user)/|[.]ssh/|github_pat_|ghp_[A-Za-z0-9]{30,}"
@@ -77,7 +77,7 @@ def fetch(names, projects):
         subprocess.run(["git", "-C", repo, "fetch", "origin", "main"], check=True)
 
 
-def pack(rows, projects, output, previous=()):
+def pack(rows, projects, output, previous=(), *, jobs=1):
     if not output.name.endswith(".jsonl.gz"):
         raise ValueError("Choose a .jsonl.gz output")
     if output.exists():
@@ -86,12 +86,18 @@ def pack(rows, projects, output, previous=()):
     for path in previous:
         for old in records(path):
             validate(old, seen)
-    lines = []
-    for row in rows:
-        validate(row, seen)
+
+    def validated():
+        for row in rows:
+            validate(row, seen)
+            yield row
+
+    def replay_line(row):
         published(row, projects)
         verify(row, projects)
-        lines.append(encode(row))
+        return encode(row)
+
+    lines = list(ordered(replay_line, validated(), jobs))
     if not lines:
         raise ValueError("No completed tasks")
     payload = ("\n".join(lines) + "\n").encode()
@@ -142,6 +148,7 @@ def main():
     for command in [package, download]:
         command.add_argument("--projects", type=Path, default=blood.ROOT / "projects")
     package.add_argument("--output", type=Path, required=True)
+    add_jobs(package)
     package.add_argument("--previous", type=Path, action="append", default=[])
     for command in [
         package,
@@ -156,7 +163,7 @@ def main():
         fetch({row["project"] for row in rows}, args.projects)
         return
     if args.command == "pack":
-        count = pack(rows, args.projects, args.output, args.previous)
+        count = pack(rows, args.projects, args.output, args.previous, jobs=args.jobs)
         print(f"Verified and wrote {count} recordings")
         return
     seen = set()
