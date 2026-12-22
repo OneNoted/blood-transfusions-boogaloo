@@ -54,13 +54,10 @@ def tree(repo, row, field, checksum, *, recorded_only=False):
 
 def checkout(root, repo, commit):
     for path, data in snapshot(repo, commit):
-        if path.name == "package.blood" or path.parts[0] in (
-            "src",
-            "examples",
-            "fixtures",
-        ):
-            (root / path).parent.mkdir(parents=True, exist_ok=True)
-            (root / path).write_bytes(data)
+        if path.parts[0] == "build" or any(p.startswith(".") for p in path.parts):
+            continue
+        (root / path).parent.mkdir(parents=True, exist_ok=True)
+        (root / path).write_bytes(data)
 
 
 def replay(row, projects, root):

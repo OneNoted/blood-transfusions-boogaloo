@@ -83,6 +83,8 @@ Replay reads the pinned Git objects into an empty temporary directory for each t
 
 ## Action reference
 
+Some programs load templates, images or interface files directly from their checkout. Replay restores regular files from the starting Git commit, omitting hidden paths and the top-level `build` directory. Only the recorded manifest, Blood sources and versioned inputs participate in tool reads and edits. Other resources stay at their starting revision. A task that depends on a missing build product or an unrecorded resource change can fail replay and is excluded from publication.
+
 | Function | Arguments | Result |
 | --- | --- | --- |
 | `list` | None | Sorted project file paths |
