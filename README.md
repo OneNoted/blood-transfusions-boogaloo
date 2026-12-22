@@ -2,6 +2,19 @@
 
 A collection of standalone [Blood](https://github.com/anomalyco/blood) projects and replayable coding tasks for supervised fine-tuning. Each project keeps its own Git history. This repository holds the verifier and the data tools.
 
+## Get all 24 projects
+
+[Download the Git histories](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/projects-0001/blood-projects-0001.zip) or [search the source offline](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/projects-0001/library.html). The 11.7 MB ZIP contains 2,583 commits and 364 version tags. Every project is a separate repository. The 24 restored heads passed 5,522 native tests on the pinned version of Transfusion.
+
+From this checkout, [verify the download](data/HISTORIES.md) and restore to a new directory.
+
+```sh
+python3 -m lab.histories restore blood-projects-0001.zip projects-restored
+git -C projects-restored/blood-firefly log --oneline -5
+```
+
+For tasks that span releases, the [327 release pairs](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/projects-0001/release-pairs.jsonl) identify both commits, the release notes and the size of each change. These pairs came from [ReleaseSynth](https://github.com/DonaldLamNL/ReleaseSynth) with local support for Blood files and manifests. They are inputs for generating new tasks. The recordings below come from work on individual commits.
+
 ## Development traces
 
 **1,744 replayed coding tasks** across 24 independent repositories. The training split has 1,600 tasks from 22 projects. Galley contributes 78 validation tasks and Nightjar contributes 66 test tasks. A command fails before the final test suite passes in 944 recordings.
@@ -31,6 +44,11 @@ The second command combines all projects. Keep that export separate from the tra
 
 Download an HTML file and open it locally. Each demo works offline.
 
+- [Hearth](https://github.com/OneNoted/blood-hearth/releases/download/v0.9.0/chimes.html) shows a Blood program running inside a WebAssembly interpreter written in Blood. Choose the first bell in the call tree, select Caller and press the right arrow. Follow the jump from byte 1105 to 453.
+- [Fulcrum](https://github.com/OneNoted/blood-fulcrum/releases/download/v0.9.0/fulcrum.html) lets you build machines and hear them move. Open Sound, choose Carillon and enable the speaker at low volume. Move one of the beams, rewind and save the performance as a WAV.
+- [Relay](https://github.com/OneNoted/blood-etch/releases/download/v0.23.0/relay.html) simulates a keypad. Press 7, 4 and 5, reverse the diode at 4 and follow the current that makes key 8 appear pressed.
+- [Gannet Reach](https://github.com/OneNoted/blood-ridgeline/releases/download/v0.23.0/expedition.html) follows an expedition across a fictional island. Choose a checkpoint on the 3D terrain and inspect the climb on the route profile.
+- [The Reading Room](https://github.com/OneNoted/blood-daybook/releases/download/v0.15.0/reading-room.html) schedules 56 events across a clock change. Compare the elapsed time with the wall clock on March 29.
 - [Apogee](https://github.com/OneNoted/blood-apogee/releases/download/v0.7.0/apogee.html) puts you in the cockpit of a mountain courier. Pick First ferry in a WebGL 2 browser. Turn on the speaker for two taps when it’s time to brake. Choose Fly along, then Race this log after landing. The blue courier follows the exact flight you watched. Take a shorter line into the first ring and check the split timer.
 - [Farad](https://github.com/OneNoted/blood-farad/releases/download/v0.12.0/farad.html) opens 16 circuit studies. In the stocked filter, open Limits to find the tightest constraint. Move the cursors over a voltage peak, compare the curves and export the measurements as CSV or the plot as SVG.
 - [Cartograph](https://github.com/OneNoted/blood-cartograph/releases/download/v0.7.0/cartograph.html) puts you in charge of a trading ship in the Wick Isles. Try the guided first voyage on chart 17 and turn on the harbor bells.
@@ -41,11 +59,12 @@ Download an HTML file and open it locally. Each demo works offline.
 - [Optic Darkroom](https://github.com/OneNoted/blood-optic/releases/download/v0.7.0/studio.html) lets you grade photos and export PNGs.
 - [Soundloom Studio](https://github.com/OneNoted/blood-soundloom/releases/download/v0.13.0/session.html) opens a tracker with a sampler and MIDI export.
 - [Herbarium](https://github.com/OneNoted/blood-groove/releases/download/v0.24.0/herbarium-review.html) plays three short movements for two reeds. Select Foxglove, loop a three-second passage on the loudness chart and switch between the original and a −16 LUFS preview.
+- [Cairn](https://github.com/OneNoted/blood-groove/releases/download/v0.27.0/cairn.html) compares six guitar strings against a reference pitch. Listen to the beats in the first low E and check its tuning. [Turning Glass](https://github.com/OneNoted/blood-groove/releases/download/v0.26.0/turning-studio.html) lets you edit the sequence and reverse individual clips.
 - [Citrus FM](https://github.com/OneNoted/blood-groove/releases/download/v0.9.0/citrus.html) plays a 16-second instrumental. Select a loop and zoom in to the individual samples or step between FLAC frames.
 - [Night Ferry](https://github.com/OneNoted/blood-soundloom/releases/download/v0.16.0/arranger.html) opens a six-track arrangement. Listen to the [original mix](https://github.com/OneNoted/blood-soundloom/releases/download/v0.15.0/night-ferry.wav), then change the fades or solo a part.
 - [Glass House](https://github.com/OneNoted/blood-soundloom/releases/download/v0.22.0/player.html) follows an original duet on the page. Slow down a passage, mute a voice or loop it with a metronome. Download the [printable scores](https://github.com/OneNoted/blood-soundloom/releases/tag/v0.21.0) to play along.
 
-Search the [Blood source library](https://github.com/OneNoted/blood-lantern/releases/download/v0.13.0/library.html) across 2,670 files from 23 projects. Try `def:main` to see the entry points or `def:operand` to compare the query parser with a WebAssembly stack reader. Click a line number to see why it matched. The [file list](https://github.com/OneNoted/blood-lantern/releases/download/v0.13.0/sources.json) gives the Git revision and digest for each source.
+Search the [Blood source library](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/projects-0001/library.html) across 3,695 files from 24 projects. Try `def:main` to see the entry points or `def:operand` to compare the query parser with a WebAssembly stack reader. Click a line number to see why it matched. The [file list](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/projects-0001/sources.json) gives the Git revision and digest for each source.
 
 Search [Blood bookshelf](https://github.com/OneNoted/blood-lantern/releases/download/v0.7.0/bookshelf.html) for `firmware OR "reverse debugger"` to find examples across 215 READMEs and release notes from 17 projects. Lantern shows the original line and explains how it ranked the result.
 
@@ -64,12 +83,12 @@ For a print project, Galley typeset [The Last Crossing](https://github.com/OneNo
 | [Apogee](https://github.com/OneNoted/blood-apogee) | Fly a twin-rotor courier around six mountain stations and plan a route with the flight director |
 | [Atoll](https://github.com/OneNoted/blood-atoll) | Repack FAT12, FAT16 and FAT32 volumes, compare files across formats and recover orphaned clusters |
 | [Cartograph](https://github.com/OneNoted/blood-cartograph) | Sail the Wick Isles, trade cargo and plan a voyage around shifting tides |
-| [Daybook](https://github.com/OneNoted/blood-daybook) | [Schedule a handover](https://github.com/OneNoted/blood-daybook/releases/download/v0.10.0/daybook.html) across two clock changes, set a quorum and save a calendar hold |
+| [Daybook](https://github.com/OneNoted/blood-daybook) | [Schedule a handover](https://github.com/OneNoted/blood-daybook/releases/download/v0.15.0/daybook.html) across two clock changes, set a quorum and save a calendar hold |
 | [Etch](https://github.com/OneNoted/blood-etch) | [Move components](https://github.com/OneNoted/blood-etch/releases/download/v0.18.0/studio.html) on the Beacon indicator board, check clearances and [open the KiCad project](https://github.com/OneNoted/blood-etch/releases/tag/v0.15.0) |
 | [Farad](https://github.com/OneNoted/blood-farad) | Plot filter response, simulate switching transients and compare measurements with ngspice |
 | [Firefly](https://github.com/OneNoted/blood-firefly) | Compile Wick programs, boot a preemptive kernel on a simulated 16-bit CPU and inspect device waveforms |
 | [Folio](https://github.com/OneNoted/blood-folio) | Edit a budget in the browser, recalculate dependent formulas and exchange workbooks with LibreOffice |
-| [Fulcrum](https://github.com/OneNoted/blood-fulcrum) | [Play a bank shot](https://github.com/OneNoted/blood-fulcrum/releases/download/v0.7.0/fulcrum.html), replay three impacts in one tick or build a machine to fill a work order |
+| [Fulcrum](https://github.com/OneNoted/blood-fulcrum) | [Play a bank shot](https://github.com/OneNoted/blood-fulcrum/releases/download/v0.9.0/fulcrum.html), replay three impacts in one tick or build a machine to fill a work order |
 | [Galley](https://github.com/OneNoted/blood-galley) | Typeset books with footnotes, subset TrueType fonts and impose folded print sheets |
 | [Groove](https://github.com/OneNoted/blood-groove) | [Edit FLAC down to one sample](https://github.com/OneNoted/blood-groove/releases/tag/v0.7.0) or [compare the two voices of Foxglove](https://github.com/OneNoted/blood-groove/releases/download/v0.13.0/foxglove.html) by ear and pitch |
 | [Hearth](https://github.com/OneNoted/blood-hearth) | [Replay sensor firmware](https://github.com/OneNoted/blood-hearth/blob/v0.7.0/docs/releases/v0.7.0.md) against recorded device data and [compare two Transfusion builds](https://github.com/OneNoted/blood-hearth/blob/v0.4.0/docs/releases/v0.4.0.md) against Node |
@@ -79,7 +98,7 @@ For a print project, Galley typeset [The Last Crossing](https://github.com/OneNo
 | [Nightjar](https://github.com/OneNoted/blood-nightjar) | Plan step-free journeys on GTFS timetables with overnight services and arrival deadlines |
 | [Optic](https://github.com/OneNoted/blood-optic) | Render vector scenes, composite in linear light and encode still or animated PNGs |
 | [Quarry](https://github.com/OneNoted/blood-quarry) | Import CSV into a persistent SQL database, inspect query plans and run window functions |
-| [Ridgeline](https://github.com/OneNoted/blood-ridgeline) | [Find the last dry crossing](https://github.com/OneNoted/blood-ridgeline/releases/download/v0.13.0/gannet.html) on Gannet Reach. Raise the water from 112.8 m to 112.9 m to cut the route |
+| [Ridgeline](https://github.com/OneNoted/blood-ridgeline) | [Find the last dry crossing](https://github.com/OneNoted/blood-ridgeline/releases/download/v0.23.0/gannet.html) on Gannet Reach. Raise the water from 112.8 m to 112.9 m to cut the route |
 | [Rivet](https://github.com/OneNoted/blood-rivet) | Design a mechanism, check clearances in a [section drawing](https://github.com/OneNoted/blood-rivet/releases/tag/v0.6.0) and export a [STEP assembly](https://github.com/OneNoted/blood-rivet/releases/tag/v0.12.0) |
 | [Shuttle](https://github.com/OneNoted/blood-shuttle) | Generate a standalone Blood parser, then [step through a parse](https://github.com/OneNoted/blood-shuttle/releases/download/v0.16.0/shuttle.html) and repair a missing parenthesis |
 | [Soundloom](https://github.com/OneNoted/blood-soundloom) | Write a score, [rehearse a waltz](https://github.com/OneNoted/blood-soundloom/releases/download/v0.28.0/play.html), arrange stems and export WAV and MIDI |
