@@ -37,6 +37,40 @@ class DatasetTest(unittest.TestCase):
     def export(self, rows, path=None):
         return build(rows, path or self.output, {"blood-galley"}, {"blood-quarry"})
 
+    def test_compact_reports_replace_only_successful_test_name_lists(self):
+        for row in self.rows:
+            row["events"][1]["observation"]["tests"] = ["compounding", "decimals"]
+            row["events"][-1]["observation"]["stdout"] = "ok passed=1 failed=0"
+        self.export(self.rows)
+        small = self.root / "compact.zip"
+        build(self.rows, small, {"blood-galley"}, {"blood-quarry"}, compact_tests=True)
+        with zipfile.ZipFile(self.output) as full, zipfile.ZipFile(small) as compact:
+            self.assertNotIn("test_reports", json.loads(full.read("manifest.json")))
+            self.assertEqual(
+                json.loads(compact.read("manifest.json"))["test_reports"],
+                "compact-success",
+            )
+            for part in ("train", "validation", "test"):
+                file = part + ".jsonl"
+                for original, changed in zip(
+                    full.read(file).splitlines(),
+                    compact.read(file).splitlines(),
+                    strict=True,
+                ):
+                    source, result = json.loads(original), json.loads(changed)
+                    last = source["messages"][-2]
+                    before = json.loads(last["content"])
+                    self.assertEqual(before.pop("tests"), ["two discounts"])
+                    self.assertEqual(
+                        json.loads(result["messages"][-2]["content"]),
+                        {**before, "passed": 1},
+                    )
+                    last.update(result["messages"][-2])
+                    self.assertEqual(source, result)
+        self.assertEqual(
+            self.rows[0]["events"][-1]["observation"]["tests"], ["two discounts"]
+        )
+
     def test_splits_are_deterministic_linked_and_never_share_projects(self):
         self.export(self.rows)
         other = self.root / "other.zip"

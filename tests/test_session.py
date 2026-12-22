@@ -70,6 +70,41 @@ class SessionTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "finished"):
             worker.respond(assistant)
 
+    def test_compact_reports_match_the_training_format_for_success_and_failure(self):
+        worker = self.start(compact_tests=True)
+        success = {
+            "status": 0,
+            "tests": ["A", "B"],
+            "stderr": "",
+            "stdout": "ok passed=2 failed=0",
+        }
+        failure = {"status": 1, "tests": ["A", "B"], "stderr": "", "stdout": "FAIL B"}
+        error = {"error": "test timed out"}
+        with patch.object(
+            session, "observation", side_effect=[success, failure, error, success]
+        ):
+            request = message(
+                call("test", {}, "pass"),
+                call("test", {}, "fail"),
+                call("test", {}, "timeout"),
+                call("run", {}, "run"),
+            )
+            replies = worker.respond(request)["messages"]
+        self.assertEqual(
+            [json.loads(m["content"]) for m in replies],
+            [
+                {
+                    "status": 0,
+                    "passed": 2,
+                    "stderr": "",
+                    "stdout": "ok passed=2 failed=0",
+                },
+                failure,
+                error,
+                success,
+            ],
+        )
+
     def test_multiple_calls_in_order_with_tests_visible(self):
         worker = self.start(with_tests=True)
         request = message(

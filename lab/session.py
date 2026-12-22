@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 from . import benchmark, operations
-from .corpus import encode
+from .corpus import encode, tool_content
 from .tool_schema import TOOLS
 
 DEFAULT_LIMIT = 128
@@ -60,7 +60,14 @@ def observation(directory, function):
 
 class Session:
     def __init__(
-        self, bundle, task, directory, *, with_tests=False, max_calls=DEFAULT_LIMIT
+        self,
+        bundle,
+        task,
+        directory,
+        *,
+        with_tests=False,
+        max_calls=DEFAULT_LIMIT,
+        compact_tests=False,
     ):
         if max_calls < 1:
             raise ValueError("Choose a positive tool call limit")
@@ -70,6 +77,7 @@ class Session:
         prompt = benchmark.start(bundle, task, self.directory, with_tests=with_tests)
         self.prompt = prompt["task"]
         self.max_calls = max_calls
+        self.compact_tests = compact_tests
         self.calls = 0
         self.finished = False
 
@@ -117,7 +125,13 @@ class Session:
         for call in calls:
             result = observation(self.directory, call["function"])
             replies.append(
-                {"role": "tool", "tool_call_id": call["id"], "content": encode(result)}
+                {
+                    "role": "tool",
+                    "tool_call_id": call["id"],
+                    "content": tool_content(
+                        call["function"].get("name"), result, self.compact_tests
+                    ),
+                }
             )
         return {"messages": replies}
 
@@ -131,6 +145,11 @@ def main():
     parser.add_argument("directory", type=Path)
     parser.add_argument("--with-tests", action="store_true")
     parser.add_argument("--max-calls", type=int, default=DEFAULT_LIMIT)
+    parser.add_argument(
+        "--compact-tests",
+        action="store_true",
+        help="Replace test names with a count when the whole suite passes",
+    )
     args = parser.parse_args()
     session = Session(**vars(args))
     print(encode(session.initial()), flush=True)

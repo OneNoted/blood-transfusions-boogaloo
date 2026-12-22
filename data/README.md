@@ -35,6 +35,18 @@ To rebuild the same splits after adding data, keep the same project assignments 
 
 To measure a new implementation on held-out tasks, see [Grade a fresh implementation](EVALUATION.md). The exercises are drawn from the existing recordings.
 
+## Shorten successful test reports
+
+A project can run hundreds of tests after each edit. If the names of passing tests crowd out useful code, add `--compact-tests` to the dataset command.
+
+```sh
+python3 -m lab.dataset --compact-tests --validation blood-galley --test blood-nightjar --output compact.zip data/*.jsonl.gz
+```
+
+This replaces the `tests` list with its length in `passed` on a successful test run. The status, standard output and standard error stay intact. Every failed run retains the original test names and diagnostics. The manifest identifies this setting with `"test_reports":"compact-success"`. The [interactive evaluation driver](EVALUATION.md#use-the-training-tools) accepts the same flag.
+
+You can combine this option with `--context-from projects`. Pick one representation per task. If you have a context limit, count tokens **after** applying the target model's chat template. Avoid cutting off the last tool call or final answer to make a task fit.
+
 ## Supply the old code with a task
 
 The standard export starts with the task alone. Some edits depend on code that was visible in the editor but never appeared in a recorded read. To train on editing with files already open, use the optional archive whose name ends in `-context.zip`. It includes exactly the same examples and splits. Pick one version of each example.

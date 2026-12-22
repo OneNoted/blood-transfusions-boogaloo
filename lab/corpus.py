@@ -100,7 +100,19 @@ def pack(rows, projects, output, previous=()):
     return len(lines)
 
 
-def chat(row):
+def tool_content(name, result, compact_tests):
+    if (
+        compact_tests
+        and name == "test"
+        and result.get("status") == 0
+        and result.get("tests")
+    ):
+        result = result.copy()
+        result["passed"] = len(result.pop("tests"))
+    return encode(result)
+
+
+def chat(row, *, compact_tests=False):
     messages = [{"role": "user", "content": row["task"]}]
     for i, step in enumerate(row["events"]):
         args = step["action"].copy()
@@ -111,7 +123,9 @@ def chat(row):
             {
                 "role": "tool",
                 "tool_call_id": call["id"],
-                "content": encode(step["observation"]),
+                "content": tool_content(
+                    function["name"], step["observation"], compact_tests
+                ),
             }
         )
     messages.append({"role": "assistant", "content": row["summary"]})

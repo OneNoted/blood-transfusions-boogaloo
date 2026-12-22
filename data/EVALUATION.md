@@ -31,6 +31,8 @@ The session driver starts one case and accepts assistant messages over standard 
 mise run session -- bench-512.zip blood-nightjar-0fe0b89b3e45 runs/interactive --with-tests
 ```
 
+For a model trained with [short test reports](README.md#shorten-successful-test-reports), add `--compact-tests` to the session command. The grade still uses the full test suite.
+
 The first line on standard output contains `messages` and `tools`. Send those two fields to your inference client. For a manual trial, enter one line at a time.
 
 ```jsonl

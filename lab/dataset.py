@@ -68,11 +68,11 @@ def lines(rows):
     return b"".join(encode(r).encode() + b"\n" for r in rows)
 
 
-def training_part(name, group, index, context_from):
+def training_part(name, group, index, context_from, compact_tests):
     output = io.BytesIO()
     for i, row in enumerate(sorted(group, key=lambda r: (r["head"], r["project"])), 1):
         events = training_calls(row["events"])
-        sample = chat({**row, "events": events})
+        sample = chat({**row, "events": events}, compact_tests=compact_tests)
         context = {}
         if context_from is not None:
             context["context"] = add_context(sample, row, context_from)
@@ -98,7 +98,7 @@ def training_part(name, group, index, context_from):
     return output.getvalue()
 
 
-def build(rows, output, validation, test, *, context_from=None):
+def build(rows, output, validation, test, *, context_from=None, compact_tests=False):
     if output.exists():
         raise FileExistsError(output)
     if output.suffix != ".zip":
@@ -116,7 +116,7 @@ def build(rows, output, validation, test, *, context_from=None):
 
         for name in ("train", "validation", "test"):
             group = groups[name]
-            payload = training_part(name, group, index, context_from)
+            payload = training_part(name, group, index, context_from, compact_tests)
             add(f"{name}.jsonl", payload)
             splits[name] = {
                 "records": len(group),
@@ -133,6 +133,8 @@ def build(rows, output, validation, test, *, context_from=None):
         }
         if context_from is not None:
             manifest["context"] = "base-excerpts"
+        if compact_tests:
+            manifest["test_reports"] = "compact-success"
         add("manifest.json", encode(manifest).encode() + b"\n")
     with output.open("xb") as target:
         target.write(stream.getbuffer())
@@ -153,6 +155,11 @@ def main():
         metavar="PROJECTS",
         help="Include missing pre-edit source excerpts from local Git repositories",
     )
+    parser.add_argument(
+        "--compact-tests",
+        action="store_true",
+        help="Replace test names with a count when the whole suite passes",
+    )
     args = parser.parse_args()
     rows = (row for path in args.files for row in records(path))
     print(
@@ -163,6 +170,7 @@ def main():
                 set(args.validation),
                 set(args.test),
                 context_from=args.context_from,
+                compact_tests=args.compact_tests,
             )
         )
     )
