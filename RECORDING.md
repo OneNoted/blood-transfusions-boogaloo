@@ -15,6 +15,8 @@ python3 ../../tools/record.py find 'fn minutes('
 python3 ../../tools/record.py read src/clock.blood 1 36
 ```
 
+Use `read` on the lines you plan to change, including a few lines on either side. Read the tail of a file before appending a test. This gives the model the original source needed to make the patch. A `find` response only shows the first 40 matches.
+
 Add a failing test in Blood. Capture the failure.
 
 ```sh

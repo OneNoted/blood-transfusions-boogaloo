@@ -35,6 +35,23 @@ To rebuild the same splits after adding data, keep the same project assignments 
 
 To measure a new implementation on held-out tasks, see [Grade a fresh implementation](EVALUATION.md). The exercises are drawn from the existing recordings.
 
+## Supply the old code with a task
+
+The standard export starts with the task alone. Some edits depend on code that was visible in the editor but never appeared in a recorded read. To train on editing with files already open, use the optional archive whose name ends in `-context.zip`. It includes exactly the same examples and splits. Pick one version of each example.
+
+```sh
+python3 -m lab.corpus fetch data/*.jsonl.gz
+python3 -m lab.dataset --context-from projects --validation blood-galley --test blood-nightjar --output blood-context.zip data/*.jsonl.gz
+```
+
+The contextual export appends numbered source excerpts to the user message when a patch would otherwise refer to unseen lines. It reads those excerpts from the starting Git commit and checks its recorded digest. Every assistant message, tool response and tool definition stays identical to the standard split. For example, if an edit inserted two lines before a later patch at line 19, the excerpt for that patch points to the original line 17.
+
+For each text file the exporter tracks which original lines the model has seen through `read` and `find`. An inserted or rewritten line is already visible in a previous edit. Excerpts cover remaining patch inputs with up to three surrounding lines on each side. Overlapping ranges merge. The builder checks the edits against their old text and verifies the final digest. Use the standard export for binary edits.
+
+The file choices and line ranges come from looking at the edits after development. They give the model hints about where to work. Use the [standalone exercises](EVALUATION.md) to evaluate a model's ability to locate the relevant code on its own.
+
+In this variant `manifest.json` has `context` set to `base-excerpts`. Every index entry includes `context.spans` with paths and inclusive one-based ranges. The counts `context.replaced` and `context.missing` cover nonblank lines in the old side of patches, including unchanged context within a hunk. The second count tells you how many of those lines were unseen before the supplemental excerpts were added.
+
 ## Replay
 
 Run only recordings you trust. Replay executes Blood programs with the permissions of your account. Use a disposable environment for independent verification. Review [mise.toml](../mise.toml) before trusting the checkout.

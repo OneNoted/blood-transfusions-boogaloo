@@ -25,6 +25,31 @@ def snapshot(repo, commit):
                 yield path, archive.extractfile(member).read()
 
 
+def tree(repo, row, field, checksum, *, recorded_only=False):
+    if row["version"] not in (1, 2):
+        raise ValueError("Unsupported recording version")
+    files = {
+        p.as_posix(): data
+        for p, data in snapshot(repo, row[field])
+        if p.as_posix() == "package.blood" or p.parts[0] in ("src", *INPUTS)
+    }
+    recorded = {
+        p: contents(data)
+        for p, data in files.items()
+        if p == "package.blood"
+        or p.startswith("src/")
+        and p.endswith(".blood")
+        or row["version"] == 2
+        and p.split("/")[0] in INPUTS
+    }
+    if digest(recorded) != row[checksum]:
+        revision = "submitted commit" if field == "head" else "starting commit"
+        raise ValueError(
+            f"Bad {field} checksum for {revision} {row['project']} {row[field]}"
+        )
+    return recorded if recorded_only else files
+
+
 def checkout(root, repo, commit):
     for path, data in snapshot(repo, commit):
         if path.name == "package.blood" or path.parts[0] in (
@@ -44,25 +69,14 @@ def replay(row, projects, root):
     repo = projects / row["project"]
     checkout(root, repo, row["base"])
     (root / "build").mkdir()
-    if row["origin"] == "development":
-        expected = {}
-        for path, data in snapshot(repo, row["head"]):
-            if path.parts[0] in INPUTS:
-                if row["version"] == 1:
-                    (root / path).parent.mkdir(parents=True, exist_ok=True)
-                    (root / path).write_bytes(data)
-                else:
-                    expected[path.as_posix()] = contents(data)
-            if (
-                path.as_posix() == "package.blood"
-                or path.parts[0] == "src"
-                and path.suffix == ".blood"
-            ):
-                expected[path.as_posix()] = contents(data)
-        if digest(expected) != row["final"]:
-            raise ValueError("Final source digest differs from the submitted commit")
-    else:
+    if row["origin"] != "development":
         raise ValueError("Unknown origin")
+    submitted = tree(repo, row, "head", "final")
+    if row["version"] == 1:
+        for name, data in submitted.items():
+            if name.split("/")[0] in INPUTS:
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                (root / name).write_bytes(data)
     files = sources(root, row["version"])
     if digest(files) != row["initial"]:
         raise ValueError("Starting tree mismatch")

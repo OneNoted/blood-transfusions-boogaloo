@@ -5,6 +5,7 @@ import zipfile
 from collections import defaultdict
 from pathlib import Path
 
+from .context import add_context
 from .corpus import chat, encode, validate
 from .replay import records
 from .tool_schema import TOOLS
@@ -67,15 +68,19 @@ def lines(rows):
     return b"".join(encode(r).encode() + b"\n" for r in rows)
 
 
-def training_part(name, group, index):
+def training_part(name, group, index, context_from):
     output = io.BytesIO()
     for i, row in enumerate(sorted(group, key=lambda r: (r["head"], r["project"])), 1):
         events = training_calls(row["events"])
         sample = chat({**row, "events": events})
+        context = {}
+        if context_from is not None:
+            context["context"] = add_context(sample, row, context_from)
         line = encode({**sample, "tools": TOOLS}).encode()
         output.write(line + b"\n")
         index.append(
             {
+                **context,
                 "project": row["project"],
                 "base": row["base"],
                 "head": row["head"],
@@ -93,7 +98,7 @@ def training_part(name, group, index):
     return output.getvalue()
 
 
-def build(rows, output, validation, test):
+def build(rows, output, validation, test, *, context_from=None):
     if output.exists():
         raise FileExistsError(output)
     if output.suffix != ".zip":
@@ -111,7 +116,7 @@ def build(rows, output, validation, test):
 
         for name in ("train", "validation", "test"):
             group = groups[name]
-            payload = training_part(name, group, index)
+            payload = training_part(name, group, index, context_from)
             add(f"{name}.jsonl", payload)
             splits[name] = {
                 "records": len(group),
@@ -126,6 +131,8 @@ def build(rows, output, validation, test):
             "splits": splits,
             "index_sha256": sha(listing),
         }
+        if context_from is not None:
+            manifest["context"] = "base-excerpts"
         add("manifest.json", encode(manifest).encode() + b"\n")
     with output.open("xb") as target:
         target.write(stream.getbuffer())
@@ -140,9 +147,25 @@ def main():
     parser.add_argument("--validation", required=True, action="append")
     parser.add_argument("--test", required=True, action="append")
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument(
+        "--context-from",
+        type=Path,
+        metavar="PROJECTS",
+        help="Include missing pre-edit source excerpts from local Git repositories",
+    )
     args = parser.parse_args()
     rows = (row for path in args.files for row in records(path))
-    print(encode(build(rows, args.output, set(args.validation), set(args.test))))
+    print(
+        encode(
+            build(
+                rows,
+                args.output,
+                set(args.validation),
+                set(args.test),
+                context_from=args.context_from,
+            )
+        )
+    )
 
 
 if __name__ == "__main__":

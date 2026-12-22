@@ -9,8 +9,8 @@ from pathlib import Path
 from . import blood
 from .corpus import encode, published
 from .dataset import divide, lines, sha
-from .operations import INPUTS, contents, digest
-from .replay import records, snapshot
+from .operations import INPUTS
+from .replay import records, tree
 
 
 def production(path):
@@ -189,26 +189,6 @@ def grade(bundle, task, solution):
             ),
         }
     return {**result, "tests": len(result.get("tests", []))}
-
-
-def tree(repo, row, field, checksum):
-    files = {
-        p.as_posix(): data
-        for p, data in snapshot(repo, row[field])
-        if p.as_posix() == "package.blood" or p.parts[0] in ("src", *INPUTS)
-    }
-    recorded = {
-        p: contents(data)
-        for p, data in files.items()
-        if p == "package.blood"
-        or p.startswith("src/")
-        and p.endswith(".blood")
-        or row["version"] == 2
-        and p.split("/")[0] in INPUTS
-    }
-    if digest(recorded) != row[checksum]:
-        raise ValueError(f"Bad {field} checksum for {row['project']} {row[field]}")
-    return files
 
 
 def candidates(rows, projects, validation, test):
