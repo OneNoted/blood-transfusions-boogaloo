@@ -4,13 +4,13 @@ A collection of standalone [Blood](https://github.com/anomalyco/blood) projects 
 
 ## Development traces
 
-**1,024 replayed coding tasks** across 17 independent repositories. The training split has 880 tasks from 15 projects. Galley contributes 78 validation tasks and Nightjar contributes 66 test tasks. A command fails before the final test suite passes in 572 recordings.
+**1,280 replayed coding tasks** across 19 independent repositories. The training split has 1,136 tasks from 17 projects. Galley contributes 78 validation tasks and Nightjar contributes 66 test tasks. A command fails before the final test suite passes in 705 recordings.
 
 Choose one archive. All three cover the same tasks and the same project splits.
 
-- [Compact training archive](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0004/blood-sft-1024-compact.zip) includes the starting code needed for edits and replaces long lists of passing tests with a count. All failures and diagnostics stay intact.
-- [Full test reports with starting code](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0004/blood-sft-1024-context.zip) includes the same code excerpts and the names of all tests. The excerpts come from the original commit. [Selection uses the later edits](data/README.md#supply-the-old-code-with-a-task), which gives the model file hints.
-- [Standard training archive](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0004/blood-sft-1024.zip) starts each conversation with the task alone and keeps full test reports. Use this version to study file selection.
+- [Compact training archive](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0005/blood-sft-1280-compact.zip) includes the starting code needed for edits and replaces long lists of passing tests with a count. All failures and diagnostics stay intact.
+- [Full test reports with starting code](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0005/blood-sft-1280-context.zip) includes the same code excerpts and the names of all tests. The excerpts come from the original commit. [Selection uses the later edits](data/README.md#supply-the-old-code-with-a-task), which gives the model file hints.
+- [Standard training archive](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0005/blood-sft-1280.zip) starts each conversation with the task alone and keeps full test reports. Use this version to study file selection.
 
 Every example contains a conversation and nine function definitions. A separate index links back to Git. Each [original recording](data/README.md) includes the requirement, starting commit, observed tool results, edits and tested commit. Use those files for replay or to [choose your own held-out projects](data/README.md#hold-out-entire-projects).
 
@@ -60,14 +60,14 @@ For a print project, Galley typeset [The Last Crossing](https://github.com/OneNo
 | [Apogee](https://github.com/OneNoted/blood-apogee) | Fly a twin-rotor courier around six mountain stations and plan a route with the flight director |
 | [Atoll](https://github.com/OneNoted/blood-atoll) | Repack FAT12, FAT16 and FAT32 volumes, compare files across formats and recover orphaned clusters |
 | [Cartograph](https://github.com/OneNoted/blood-cartograph) | Sail the Wick Isles, trade cargo and plan a voyage around shifting tides |
-| [Etch](https://github.com/OneNoted/blood-etch) | Lay out a two-layer circuit board, draw both sides and check continuity and spacing |
+| [Etch](https://github.com/OneNoted/blood-etch) | Place components on both sides of a PCB, check spacing and export a KiCad project |
 | [Farad](https://github.com/OneNoted/blood-farad) | Plot filter response, simulate switching transients and compare measurements with ngspice |
 | [Firefly](https://github.com/OneNoted/blood-firefly) | Compile Wick programs, boot a preemptive kernel on a simulated 16-bit CPU and inspect device waveforms |
 | [Folio](https://github.com/OneNoted/blood-folio) | Edit a budget in the browser, recalculate dependent formulas and exchange workbooks with LibreOffice |
-| [Fulcrum](https://github.com/OneNoted/blood-fulcrum) | Measure contact points and penetration for rotated boxes and circular bodies |
+| [Fulcrum](https://github.com/OneNoted/blood-fulcrum) | Simulate impacts between rotating boxes and disks and inspect the contact forces |
 | [Galley](https://github.com/OneNoted/blood-galley) | Typeset books with footnotes, subset TrueType fonts and impose folded print sheets |
-| [Groove](https://github.com/OneNoted/blood-groove) | Read FLAC frames, decode a sample range and compare lossless encodings |
-| [Hearth](https://github.com/OneNoted/blood-hearth) | Inspect WebAssembly binaries, validate integer functions and step through branches, loops and calls |
+| [Groove](https://github.com/OneNoted/blood-groove) | Cut and join FLAC at exact samples, reuse compressed frames and rebuild seek tables |
+| [Hearth](https://github.com/OneNoted/blood-hearth) | Trace WebAssembly from Clang and [compare two Transfusion builds](https://github.com/OneNoted/blood-hearth/blob/v0.4.0/docs/releases/v0.4.0.md) against Node |
 | [Kestrel](https://github.com/OneNoted/blood-kestrel) | Link C and RISC-V assembly, boot from flash and debug firmware on a simulated RV32IMC machine |
 | [Lantern](https://github.com/OneNoted/blood-lantern) | Search a local collection for phrases, filter by path or line and inspect how each match was ranked |
 | [Lode](https://github.com/OneNoted/blood-lode) | Read packed Git history, compare releases offline and trace individual lines across file renames |
@@ -75,7 +75,7 @@ For a print project, Galley typeset [The Last Crossing](https://github.com/OneNo
 | [Optic](https://github.com/OneNoted/blood-optic) | Render vector scenes, composite in linear light and encode still or animated PNGs |
 | [Quarry](https://github.com/OneNoted/blood-quarry) | Import CSV into a persistent SQL database, inspect query plans and run window functions |
 | [Rivet](https://github.com/OneNoted/blood-rivet) | Design a mechanism, check clearances in a [section drawing](https://github.com/OneNoted/blood-rivet/releases/tag/v0.6.0) and export a [STEP assembly](https://github.com/OneNoted/blood-rivet/releases/tag/v0.12.0) |
-| [Shuttle](https://github.com/OneNoted/blood-shuttle) | Compile a grammar into a scanner and parsing tables and inspect syntax trees and conflicts |
+| [Shuttle](https://github.com/OneNoted/blood-shuttle) | Generate a standalone Blood parser and inspect how precedence resolves grammar conflicts |
 | [Soundloom](https://github.com/OneNoted/blood-soundloom) | Write a score, [rehearse a waltz](https://github.com/OneNoted/blood-soundloom/releases/download/v0.28.0/play.html), arrange stems and export WAV and MIDI |
 | [Spruce](https://github.com/OneNoted/blood-spruce) | Compile scripts, [rewind a payment in Neovim](https://github.com/OneNoted/blood-spruce/blob/v0.10.0/docs/releases/v0.10.0.md) and refactor through a [language server](https://github.com/OneNoted/blood-spruce/blob/v0.8.0/docs/releases/v0.8.0.md) |
 | [Strata](https://github.com/OneNoted/blood-strata) | Record telemetry on simulated SPI NOR flash and recover a filesystem after power loss |
