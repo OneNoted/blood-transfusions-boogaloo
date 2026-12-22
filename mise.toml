@@ -43,3 +43,7 @@ run = "uv run --no-project --with transformers==4.57.6 --with tokenizers==0.22.2
 [tasks.histories]
 description = "Pack or restore complete Git histories for offline replay"
 run = "python3 -m lab.histories"
+
+[tasks.releases]
+description = "Check and test every release tag from a trusted project archive"
+run = "python3 -m lab.releases"

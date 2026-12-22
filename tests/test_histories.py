@@ -12,6 +12,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from lab.histories import pack, restore
+from lab.releases import verify
 
 
 def git(repo, *args):
@@ -71,6 +72,53 @@ class HistoriesTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, pattern or "."):
             restore(self.archive, self.checkouts)
         self.assertFalse(self.checkouts.exists())
+
+    def test_release_checks_use_each_tag_in_a_clean_tree(self):
+        pack(self.mirrors, self.archive)
+
+        def run(root, command, timeout):
+            self.assertTrue((root / "build").is_dir())
+            self.assertFalse((root / "private").exists())
+            marker = root / "build" / "checked"
+            value = (root / "app.blood").read_text().strip()
+            if command == "check":
+                self.assertFalse(marker.exists())
+                marker.write_text(value)
+                return {"status": 0}
+            self.assertEqual(command, "test")
+            self.assertEqual(marker.read_text(), value)
+            return {"status": 0, "tests": [value]}
+
+        with patch("lab.releases.blood.run", side_effect=run):
+            actual = list(verify(self.archive, 2))
+            self.assertEqual(actual, list(verify(self.archive, 1)))
+        self.assertEqual([r["tag"] for r in actual], ["v1.0.0", "v1.1.0"])
+        for row, name in zip(actual, ["first", "second"], strict=True):
+            self.assertEqual(
+                row["commit"], git(self.mirror, "rev-parse", row["tag"] + "^{commit}")
+            )
+            self.assertEqual(row["tests"], 1)
+            self.assertEqual(
+                row["names_sha256"],
+                hashlib.sha256(json.dumps([name]).encode()).hexdigest(),
+            )
+
+    def test_release_failure_names_the_version_and_stops_the_report(self):
+        pack(self.mirrors, self.archive)
+        failure = {"status": 1, "stdout": "", "stderr": "bad operand"}
+        for step in ["check", "test"]:
+            out = [failure] if step == "check" else [{"status": 0}, failure]
+            with (
+                patch("lab.releases.blood.run", side_effect=out),
+                self.assertRaisesRegex(ValueError, f"blood-etch v1.0.0 failed {step}"),
+            ):
+                list(verify(self.archive, 1))
+
+    def test_release_checks_require_version_tags(self):
+        git(self.mirror, "tag", "-d", "v1.0.0", "v1.1.0")
+        pack(self.mirrors, self.archive)
+        with self.assertRaisesRegex(ValueError, "No version tags"):
+            list(verify(self.archive, 1))
 
     def test_roundtrip_reproducible_direct_clone_and_tracking(self):
         files = self.members()

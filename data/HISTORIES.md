@@ -26,6 +26,40 @@ python3 -m lab.replay --projects projects-restored data/*.jsonl.gz
 
 Use recordings whose base and head commits are included in this snapshot. Fetching newer commits separately can move `origin/main`.
 
+## Check every tagged version
+
+The [test report](releases-0001.jsonl) covers all 364 release tags, including both ends of all [327 release pairs](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/projects-0001/release-pairs.jsonl). Transfusion passed 52,699 tests across those versions. A test that survives from one version to the next counts once per version.
+
+To reproduce the report on trusted code, install the pinned tools with mise. Then run
+
+```sh
+mise run releases -- blood-projects-0001.zip --jobs 2 > checked.jsonl
+cmp checked.jsonl data/releases-0001.jsonl
+```
+
+The command restores the archive to a temporary directory, resolves each tag to its commit, and runs `check` and `test` on a fresh copy with an empty build directory. It uses the same [verifier](../lab/blood.py) as replay and rejects empty suites. It skips browser tests and external tool comparisons. A failed command stops the run, so only compare the output if it exits successfully.
+
+Each JSON line records a project, tag, commit, Transfusion revision, test count and a digest of the ordered test names. The digest covers the UTF-8 bytes of a compact JSON array with no trailing newline. Match `project` and `commit` with the pair’s `project` and `base` or `head` to look up either version. Download the release pairs to the current directory as `release-pairs.jsonl`. This example prints the test counts before and after each change in Firefly.
+
+```sh
+python3 - <<'PYTHON'
+import json
+
+counts = {}
+with open("data/releases-0001.jsonl") as stream:
+    for row in map(json.loads, stream):
+        counts[row["project"], row["commit"]] = row["tests"]
+
+with open("release-pairs.jsonl") as stream:
+    for pair in map(json.loads, stream):
+        name = pair["project"]
+        if name == "blood-firefly":
+            print(pair["after"], counts[name, pair["base"]], counts[name, pair["head"]])
+PYTHON
+```
+
+A larger suite alone does not establish that the new tests catch a missing feature. The [evaluation set](EVALUATION.md) checks that separately for the held-out tasks.
+
 ## Inspect one project
 
 After checking the asset digest, extract a single named bundle and clone it directly with Git.

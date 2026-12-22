@@ -4,7 +4,7 @@ A collection of standalone [Blood](https://github.com/anomalyco/blood) projects 
 
 ## Get all 24 projects
 
-[Download the Git histories](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/projects-0001/blood-projects-0001.zip) or [search the source offline](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/projects-0001/library.html). The 11.7 MB ZIP contains 2,583 commits and 364 version tags. Every project is a separate repository. The 24 restored heads passed 5,522 native tests on the pinned version of Transfusion.
+[Download the Git histories](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/projects-0001/blood-projects-0001.zip) or [search the source offline](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/projects-0001/library.html). The 11.7 MB ZIP contains 2,583 commits and 364 version tags. Every project is a separate repository. The 24 restored heads passed 5,522 native tests on the pinned version of Transfusion. [Every version tag](data/HISTORIES.md#check-every-tagged-version) also passed its own suite.
 
 From this checkout, [verify the download](data/HISTORIES.md) and restore to a new directory.
 
