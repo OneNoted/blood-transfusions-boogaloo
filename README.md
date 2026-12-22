@@ -39,6 +39,8 @@ Download an HTML file and open it locally. Each demo works offline.
 - [Night Ferry](https://github.com/OneNoted/blood-soundloom/releases/download/v0.16.0/arranger.html) opens a six-track arrangement. Listen to the [original mix](https://github.com/OneNoted/blood-soundloom/releases/download/v0.15.0/night-ferry.wav), then change the fades or solo a part.
 - [Glass House](https://github.com/OneNoted/blood-soundloom/releases/download/v0.22.0/player.html) follows an original duet on the page. Slow down a passage, mute a voice or loop it with a metronome. Download the [printable scores](https://github.com/OneNoted/blood-soundloom/releases/tag/v0.21.0) to play along.
 
+To see how a project evolved, open Lode’s [Firefly history](https://github.com/OneNoted/blood-lode/releases/download/v0.7.0/Firefly.html) or [Spruce history](https://github.com/OneNoted/blood-lode/releases/download/v0.7.0/Spruce.html). Each offline explorer includes 98 commits. Pick a tag to read its source and compare it with the previous release. Some lines are masked in these previews.
+
 For an embedded project, boot [two 2 KiB disks](https://github.com/OneNoted/blood-firefly/releases/tag/v0.12.0) on Firefly to sample a signal or run a glider. A third disk runs a [two-axis plotter](https://github.com/OneNoted/blood-firefly/releases/tag/v0.17.0) that draws a sailboat. The [Kestrel controller](https://github.com/OneNoted/blood-kestrel/releases/tag/v0.18.0) includes an ELF file, a debugger session and two waveforms for the simulated RISC-V board.
 
 For a print project, Galley typeset [The Last Crossing](https://github.com/OneNoted/blood-galley/releases/download/v0.5.0/the-last-crossing.pdf) from [this manuscript](https://github.com/OneNoted/blood-galley/blob/v0.5.0/examples/keeper.gal). [The Small Archive](https://github.com/OneNoted/blood-galley/releases/tag/v0.13.0) includes an interactive workbook and a version for duplex printing.
@@ -48,6 +50,7 @@ For a print project, Galley typeset [The Last Crossing](https://github.com/OneNo
 | Project | What you can do |
 | --- | --- |
 | [Apogee](https://github.com/OneNoted/blood-apogee) | Fly a twin-rotor courier around six mountain stations and plan a route with the flight director |
+| [Atoll](https://github.com/OneNoted/blood-atoll) | Create FAT12 and FAT16 disk images, map sector layouts and recover fragmented files |
 | [Cartograph](https://github.com/OneNoted/blood-cartograph) | Sail the Wick Isles, trade cargo and plan a voyage around shifting tides |
 | [Farad](https://github.com/OneNoted/blood-farad) | Plot filter response, simulate switching transients and compare measurements with ngspice |
 | [Firefly](https://github.com/OneNoted/blood-firefly) | Compile Wick programs, boot a preemptive kernel on a simulated 16-bit CPU and inspect device waveforms |
@@ -61,7 +64,7 @@ For a print project, Galley typeset [The Last Crossing](https://github.com/OneNo
 | [Quarry](https://github.com/OneNoted/blood-quarry) | Import CSV into a persistent SQL database, inspect query plans and run window functions |
 | [Rivet](https://github.com/OneNoted/blood-rivet) | Design a mechanism, check clearances in a [section drawing](https://github.com/OneNoted/blood-rivet/releases/tag/v0.6.0) and export a [STEP assembly](https://github.com/OneNoted/blood-rivet/releases/tag/v0.12.0) |
 | [Soundloom](https://github.com/OneNoted/blood-soundloom) | Write a score, [rehearse a waltz](https://github.com/OneNoted/blood-soundloom/releases/download/v0.28.0/play.html), arrange stems and export WAV and MIDI |
-| [Spruce](https://github.com/OneNoted/blood-spruce) | Compile scripts, profile recursive calls, transform JSON and rename variables through a [language server](https://github.com/OneNoted/blood-spruce/blob/v0.8.0/docs/releases/v0.8.0.md) |
+| [Spruce](https://github.com/OneNoted/blood-spruce) | Compile scripts, [rewind a payment](https://github.com/OneNoted/blood-spruce/blob/v0.9.0/docs/releases/v0.9.0.md) through a closure and refactor through a [language server](https://github.com/OneNoted/blood-spruce/blob/v0.8.0/docs/releases/v0.8.0.md) |
 | [Strata](https://github.com/OneNoted/blood-strata) | Record telemetry on simulated SPI NOR flash and recover a filesystem after power loss |
 
 Clone any project and review its `mise.toml`. From its root, run `mise trust`, `mise install` and `mise run test`. The [Quarry releases](https://github.com/OneNoted/blood-quarry/tags), for example, let you check out a working database before and after the planner landed. Look in `docs/releases/` for examples and compatibility notes.
