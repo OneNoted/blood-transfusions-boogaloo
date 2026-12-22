@@ -28,8 +28,10 @@ The second command combines all projects. Keep that export separate from the tra
 
 Download an HTML file and open it locally. Each demo works offline.
 
+- [Apogee](https://github.com/OneNoted/blood-apogee/releases/download/v0.3.0/apogee.html) puts you in the cockpit of a mountain courier. Pick First ferry in a WebGL 2 browser. Choose Fly along to watch an approach, then rewind and try the landing yourself.
 - [Cartograph](https://github.com/OneNoted/blood-cartograph/releases/download/v0.7.0/cartograph.html) puts you in charge of a trading ship in the Wick Isles. Try the guided first voyage on chart 17 and turn on the harbor bells.
 - [Bracken Bay](https://github.com/OneNoted/blood-nightjar/releases/download/v0.12.0/bracken.html) lets you compare journeys during a signal fault, lift outage or high winds. Open Compare holds, choose Delays and change the Island shift delay from 30 to 31 seconds to see who misses the ferry.
+- [Thistle](https://github.com/OneNoted/blood-rivet/releases/download/v0.13.0/Thistle.html) turns a crank into a 36 mm linear stroke. The [drawing set](https://github.com/OneNoted/blood-rivet/releases/tag/v0.13.0) includes a section, a pressure angle plot and the assembly in STEP format.
 - [Meridian](https://github.com/OneNoted/blood-rivet/releases/download/v0.9.0/Meridian.html) is a twelve-hour clock. Take apart the 23 pieces and follow the two pairs of gears that drive the hands.
 - [Rivet gearbox](https://github.com/OneNoted/blood-rivet/releases/download/v0.8.0/reducer.html) lets you run a geared mechanism and inspect it in section. In the [arm study](https://github.com/OneNoted/blood-rivet/releases/download/v0.8.0/arm-review.html), click a red point on the pen trail to see two axles collide.
 - [Optic Darkroom](https://github.com/OneNoted/blood-optic/releases/download/v0.7.0/studio.html) lets you grade photos and export PNGs.
@@ -37,7 +39,7 @@ Download an HTML file and open it locally. Each demo works offline.
 - [Night Ferry](https://github.com/OneNoted/blood-soundloom/releases/download/v0.16.0/arranger.html) opens a six-track arrangement. Listen to the [original mix](https://github.com/OneNoted/blood-soundloom/releases/download/v0.15.0/night-ferry.wav), then change the fades or solo a part.
 - [Glass House](https://github.com/OneNoted/blood-soundloom/releases/download/v0.22.0/player.html) follows an original duet on the page. Slow down a passage, mute a voice or loop it with a metronome. Download the [printable scores](https://github.com/OneNoted/blood-soundloom/releases/tag/v0.21.0) to play along.
 
-For an embedded project, boot [two 2 KiB disks](https://github.com/OneNoted/blood-firefly/releases/tag/v0.12.0) on Firefly to sample a signal or run a glider. The [Kestrel controller](https://github.com/OneNoted/blood-kestrel/releases/tag/v0.18.0) includes an ELF file, a debugger session and two waveforms for the simulated RISC-V board.
+For an embedded project, boot [two 2 KiB disks](https://github.com/OneNoted/blood-firefly/releases/tag/v0.12.0) on Firefly to sample a signal or run a glider. A third disk runs a [two-axis plotter](https://github.com/OneNoted/blood-firefly/releases/tag/v0.17.0) that draws a sailboat. The [Kestrel controller](https://github.com/OneNoted/blood-kestrel/releases/tag/v0.18.0) includes an ELF file, a debugger session and two waveforms for the simulated RISC-V board.
 
 For a print project, Galley typeset [The Last Crossing](https://github.com/OneNoted/blood-galley/releases/download/v0.5.0/the-last-crossing.pdf) from [this manuscript](https://github.com/OneNoted/blood-galley/blob/v0.5.0/examples/keeper.gal). [The Small Archive](https://github.com/OneNoted/blood-galley/releases/tag/v0.13.0) includes an interactive workbook and a version for duplex printing.
 
@@ -47,12 +49,13 @@ For a print project, Galley typeset [The Last Crossing](https://github.com/OneNo
 | --- | --- |
 | [Apogee](https://github.com/OneNoted/blood-apogee) | Fly a twin-rotor courier around six mountain stations and plan a route with the flight director |
 | [Cartograph](https://github.com/OneNoted/blood-cartograph) | Sail the Wick Isles, trade cargo and plan a voyage around shifting tides |
-| [Farad](https://github.com/OneNoted/blood-farad) | Sweep a circuit, inspect filter bandwidth and compare the results with ngspice |
+| [Farad](https://github.com/OneNoted/blood-farad) | Plot filter response, simulate switching transients and compare measurements with ngspice |
 | [Firefly](https://github.com/OneNoted/blood-firefly) | Compile Wick programs, boot a preemptive kernel on a simulated 16-bit CPU and inspect device waveforms |
-| [Folio](https://github.com/OneNoted/blood-folio) | Edit a print shop budget, recalculate dependent formulas and exchange workbooks with LibreOffice |
+| [Folio](https://github.com/OneNoted/blood-folio) | Edit a budget in the browser, recalculate dependent formulas and exchange workbooks with LibreOffice |
 | [Galley](https://github.com/OneNoted/blood-galley) | Typeset books with footnotes, subset TrueType fonts and impose folded print sheets |
 | [Kestrel](https://github.com/OneNoted/blood-kestrel) | Link C and RISC-V assembly, boot from flash and debug firmware on a simulated RV32IMC machine |
-| [Lode](https://github.com/OneNoted/blood-lode) | Walk the Git history of these projects, decode packed objects and compare release ancestry |
+| [Lantern](https://github.com/OneNoted/blood-lantern) | Search a local collection for phrases, filter by path or line and inspect how each match was ranked |
+| [Lode](https://github.com/OneNoted/blood-lode) | Walk the Git history of these projects, apply patches and trace individual lines across file renames |
 | [Nightjar](https://github.com/OneNoted/blood-nightjar) | Plan step-free journeys on GTFS timetables with overnight services and arrival deadlines |
 | [Optic](https://github.com/OneNoted/blood-optic) | Render vector scenes, composite in linear light and encode still or animated PNGs |
 | [Quarry](https://github.com/OneNoted/blood-quarry) | Import CSV into a persistent SQL database, inspect query plans and run window functions |
