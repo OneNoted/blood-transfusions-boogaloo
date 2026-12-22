@@ -4,13 +4,13 @@ A collection of standalone [Blood](https://github.com/anomalyco/blood) projects 
 
 ## Development traces
 
-**1,536 replayed coding tasks** across 24 independent repositories. The training split has 1,392 tasks from 22 projects. Galley contributes 78 validation tasks and Nightjar contributes 66 test tasks. A command fails before the final test suite passes in 831 recordings.
+**1,744 replayed coding tasks** across 24 independent repositories. The training split has 1,600 tasks from 22 projects. Galley contributes 78 validation tasks and Nightjar contributes 66 test tasks. A command fails before the final test suite passes in 944 recordings.
 
 Choose one archive. All three cover the same tasks and the same project splits.
 
-- [Compact training archive](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0006/blood-sft-1536-compact.zip) includes the starting code needed for edits and replaces long lists of passing tests with a count. All failures and diagnostics stay intact.
-- [Full test reports with starting code](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0006/blood-sft-1536-context.zip) includes the same code excerpts and the names of all tests. The excerpts come from the original commit. [Selection uses the later edits](data/README.md#supply-the-old-code-with-a-task), which gives the model file hints.
-- [Standard training archive](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0006/blood-sft-1536.zip) starts each conversation with the task alone and keeps full test reports. Use this version to study file selection.
+- [Compact training archive](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0007/blood-sft-1744-compact.zip) includes the starting code needed for edits and replaces long lists of passing tests with a count. All failures and diagnostics stay intact.
+- [Full test reports with starting code](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0007/blood-sft-1744-context.zip) includes the same code excerpts and the names of all tests. The excerpts come from the original commit. [Selection uses the later edits](data/README.md#supply-the-old-code-with-a-task), which gives the model file hints.
+- [Standard training archive](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0007/blood-sft-1744.zip) starts each conversation with the task alone and keeps full test reports. Use this version to study file selection.
 
 [Prepare token IDs and assistant-only labels](data/TOKENS.md) with a local tokenizer, or use the [Qwen2.5-Coder-7B-Instruct copy](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0006/blood-qwen25-coder-1536.zip). The latter uses the compact archive and a 32,768-token limit. Each example occurs once. The guide explains how to preserve the label mask and separate long conversations.
 
