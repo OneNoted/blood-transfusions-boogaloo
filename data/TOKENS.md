@@ -31,4 +31,12 @@ This requires a fast tokenizer, stable prefixes, tool descriptions, unmodified p
 
 For a concrete example, use the [Qwen2.5-Coder-7B-Instruct tokenizer at this revision](https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct/tree/c03e6d358207e414f1eca0bb1891e29f1db0e242). Save `config.json`, `tokenizer.json` and `tokenizer_config.json` in the same folder. The mise task pins the Python packages used for this check.
 
-On the [1,280-task compact archive](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0005/blood-sft-1280-compact.zip), the 1,136 training examples contain 7,407,850 input tokens and 2,647,534 supervised tokens. At 8,192 tokens, 856 fit and 280 move to overflow. The longest training example needs 27,634 tokens. These counts depend on the tokenizer and template. They do not predict model performance.
+On the [1,536-task compact archive](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0006/blood-sft-1536-compact.zip), the 1,392 training examples contain 9,193,833 input tokens and 3,366,997 supervised tokens.
+
+| Context limit | Training examples that fit | Saved in overflow |
+| ---: | ---: | ---: |
+| 8,192 | 1,040 | 352 |
+| 16,384 | 1,372 | 20 |
+| 32,768 | 1,392 | 0 |
+
+[Download the result at 32,768 tokens](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0006/blood-qwen25-coder-1536.zip). The longest training example needs 27,634 tokens. These counts depend on the tokenizer and template. They do not predict model performance.
