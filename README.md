@@ -38,10 +38,11 @@ Download an HTML file and open it locally. Each demo works offline.
 - [Rivet gearbox](https://github.com/OneNoted/blood-rivet/releases/download/v0.8.0/reducer.html) lets you run a geared mechanism and inspect it in section. In the [arm study](https://github.com/OneNoted/blood-rivet/releases/download/v0.8.0/arm-review.html), click a red point on the pen trail to see two axles collide.
 - [Optic Darkroom](https://github.com/OneNoted/blood-optic/releases/download/v0.7.0/studio.html) lets you grade photos and export PNGs.
 - [Soundloom Studio](https://github.com/OneNoted/blood-soundloom/releases/download/v0.13.0/session.html) opens a tracker with a sampler and MIDI export.
+- [Citrus FM](https://github.com/OneNoted/blood-groove/releases/download/v0.9.0/citrus.html) plays a 16-second instrumental. Select a loop and zoom in to the individual samples or step between FLAC frames.
 - [Night Ferry](https://github.com/OneNoted/blood-soundloom/releases/download/v0.16.0/arranger.html) opens a six-track arrangement. Listen to the [original mix](https://github.com/OneNoted/blood-soundloom/releases/download/v0.15.0/night-ferry.wav), then change the fades or solo a part.
 - [Glass House](https://github.com/OneNoted/blood-soundloom/releases/download/v0.22.0/player.html) follows an original duet on the page. Slow down a passage, mute a voice or loop it with a metronome. Download the [printable scores](https://github.com/OneNoted/blood-soundloom/releases/tag/v0.21.0) to play along.
 
-Search the [Blood source library](https://github.com/OneNoted/blood-lantern/releases/download/v0.9.0/library.html) across 2,207 files from 18 projects. Try `def:main` to see the entry points or `def:operand` to read the parser that handled your query. The [file list](https://github.com/OneNoted/blood-lantern/releases/download/v0.9.0/sources.json) gives the Git revision and digest for each source.
+Search the [Blood source library](https://github.com/OneNoted/blood-lantern/releases/download/v0.13.0/library.html) across 2,670 files from 23 projects. Try `def:main` to see the entry points or `def:operand` to compare the query parser with a WebAssembly stack reader. Click a line number to see why it matched. The [file list](https://github.com/OneNoted/blood-lantern/releases/download/v0.13.0/sources.json) gives the Git revision and digest for each source.
 
 Search [Blood bookshelf](https://github.com/OneNoted/blood-lantern/releases/download/v0.7.0/bookshelf.html) for `firmware OR "reverse debugger"` to find examples across 215 READMEs and release notes from 17 projects. Lantern shows the original line and explains how it ranked the result.
 
@@ -60,11 +61,12 @@ For a print project, Galley typeset [The Last Crossing](https://github.com/OneNo
 | [Apogee](https://github.com/OneNoted/blood-apogee) | Fly a twin-rotor courier around six mountain stations and plan a route with the flight director |
 | [Atoll](https://github.com/OneNoted/blood-atoll) | Repack FAT12, FAT16 and FAT32 volumes, compare files across formats and recover orphaned clusters |
 | [Cartograph](https://github.com/OneNoted/blood-cartograph) | Sail the Wick Isles, trade cargo and plan a voyage around shifting tides |
-| [Etch](https://github.com/OneNoted/blood-etch) | Place components on both sides of a PCB, check spacing and export a KiCad project |
+| [Daybook](https://github.com/OneNoted/blood-daybook) | Plan working days, convert between time zones and show both occurrences of a repeated hour |
+| [Etch](https://github.com/OneNoted/blood-etch) | Route a two-layer PCB, check spacing and export a KiCad project |
 | [Farad](https://github.com/OneNoted/blood-farad) | Plot filter response, simulate switching transients and compare measurements with ngspice |
 | [Firefly](https://github.com/OneNoted/blood-firefly) | Compile Wick programs, boot a preemptive kernel on a simulated 16-bit CPU and inspect device waveforms |
 | [Folio](https://github.com/OneNoted/blood-folio) | Edit a budget in the browser, recalculate dependent formulas and exchange workbooks with LibreOffice |
-| [Fulcrum](https://github.com/OneNoted/blood-fulcrum) | Simulate impacts between rotating boxes and disks and inspect the contact forces |
+| [Fulcrum](https://github.com/OneNoted/blood-fulcrum) | Build a geared mechanism, simulate contact forces and measure power at the drive shaft |
 | [Galley](https://github.com/OneNoted/blood-galley) | Typeset books with footnotes, subset TrueType fonts and impose folded print sheets |
 | [Groove](https://github.com/OneNoted/blood-groove) | Cut and join FLAC at exact samples and [hear the edit](https://github.com/OneNoted/blood-groove/releases/tag/v0.7.0) beside the original |
 | [Hearth](https://github.com/OneNoted/blood-hearth) | Trace WebAssembly from Clang and [compare two Transfusion builds](https://github.com/OneNoted/blood-hearth/blob/v0.4.0/docs/releases/v0.4.0.md) against Node |
@@ -74,6 +76,7 @@ For a print project, Galley typeset [The Last Crossing](https://github.com/OneNo
 | [Nightjar](https://github.com/OneNoted/blood-nightjar) | Plan step-free journeys on GTFS timetables with overnight services and arrival deadlines |
 | [Optic](https://github.com/OneNoted/blood-optic) | Render vector scenes, composite in linear light and encode still or animated PNGs |
 | [Quarry](https://github.com/OneNoted/blood-quarry) | Import CSV into a persistent SQL database, inspect query plans and run window functions |
+| [Ridgeline](https://github.com/OneNoted/blood-ridgeline) | Read and crop elevation grids and sample terrain at map coordinates |
 | [Rivet](https://github.com/OneNoted/blood-rivet) | Design a mechanism, check clearances in a [section drawing](https://github.com/OneNoted/blood-rivet/releases/tag/v0.6.0) and export a [STEP assembly](https://github.com/OneNoted/blood-rivet/releases/tag/v0.12.0) |
 | [Shuttle](https://github.com/OneNoted/blood-shuttle) | Generate a standalone Blood parser and inspect how precedence resolves grammar conflicts |
 | [Soundloom](https://github.com/OneNoted/blood-soundloom) | Write a score, [rehearse a waltz](https://github.com/OneNoted/blood-soundloom/releases/download/v0.28.0/play.html), arrange stems and export WAV and MIDI |
