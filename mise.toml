@@ -27,3 +27,7 @@ run = "python3 -m lab.corpus"
 [tasks.dataset]
 description = "Prepare chat JSONL with entire projects held out for validation and testing"
 run = "python3 -m lab.dataset"
+
+[tasks.benchmark]
+description = "Prepare and grade coding exercises from held-out projects"
+run = "python3 -m lab.benchmark"

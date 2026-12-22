@@ -33,6 +33,8 @@ The recorder verifies each change at submission. When the preceding two calls al
 
 To rebuild the same splits after adding data, keep the same project assignments and pass all the original batches as well. Loading the full chat export into training would put held-out tasks back into the training set.
 
+To measure a new implementation on held-out tasks, see [Grade a fresh implementation](EVALUATION.md). The exercises are drawn from the existing recordings.
+
 ## Replay
 
 Run only recordings you trust. Replay executes Blood programs with the permissions of your account. Use a disposable environment for independent verification. Review [mise.toml](../mise.toml) before trusting the checkout.

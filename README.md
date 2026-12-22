@@ -15,11 +15,15 @@ python3 -m lab.corpus chat data/*.jsonl.gz > training.jsonl
 
 The second command combines all projects. Keep that export separate from the training split if you want to measure performance on the reserved projects.
 
+## Evaluate a model
+
+[Download 82 coding exercises](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/benchmark-0002/bench-512.zip) from the held-out projects. Each starts at an earlier Git revision. A separate grader restores the new tests and accepts any implementation that passes the required suite. See the [walkthrough](data/EVALUATION.md) for a GTFS example and instructions for keeping solutions out of the model's context.
+
 ## Try a project
 
 Download an HTML file and open it locally. All five work offline.
 
-- [Cartograph](https://github.com/OneNoted/blood-cartograph/releases/download/v0.5.0/cartograph.html) puts you in charge of a trading ship in the Wick Isles. Check the weather before deciding how much cargo to load.
+- [Cartograph](https://github.com/OneNoted/blood-cartograph/releases/download/v0.6.0/cartograph.html) puts you in charge of a trading ship in the Wick Isles. Check the weather before deciding how much cargo to load.
 - [Bracken Bay](https://github.com/OneNoted/blood-nightjar/releases/download/v0.8.0/bracken.html) lets you compare journeys during a signal fault, lift outage or high winds. Switch on step-free travel to see which stops you can still reach.
 - [Optic Darkroom](https://github.com/OneNoted/blood-optic/releases/download/v0.7.0/studio.html) lets you grade photos and export PNGs.
 - [Soundloom Studio](https://github.com/OneNoted/blood-soundloom/releases/download/v0.13.0/session.html) opens a tracker with a sampler and MIDI export.

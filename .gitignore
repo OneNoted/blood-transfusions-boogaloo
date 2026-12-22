@@ -9,3 +9,5 @@ __pycache__/
 
 /training.jsonl
 /local.jsonl.gz
+/bench-*.zip
+/rebuilt.zip
