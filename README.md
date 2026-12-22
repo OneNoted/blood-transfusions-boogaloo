@@ -4,27 +4,31 @@ A collection of standalone [Blood](https://github.com/anomalyco/blood) projects 
 
 ## Development traces
 
-The [first batch](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/tag/traces-0001) contains 256 replayed changes across eight repositories. In 102 of them you can see a command fail before the final test suite passes. Each record links one requirement to a parent commit, observed tool calls, source patches and a tested commit.
+[Download the training archive](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0002/blood-sft-512.zip) for **512 replayed coding tasks** across ten repositories. The archive has 408 training examples, 68 Galley examples for validation and 36 Nightjar examples for testing. Each line contains a conversation and function definitions. A separate index links back to Git.
+
+In 246 tasks a command fails before the final test suite passes. Each [original recording](data/README.md) includes the requirement, starting commit, observed tool results, edits and tested commit. Use those files for replay or to [choose your own held-out projects](data/README.md#hold-out-entire-projects).
 
 ```sh
 python3 -m lab.corpus stats data/*.jsonl.gz
 python3 -m lab.corpus chat data/*.jsonl.gz > training.jsonl
 ```
 
-For a ready-to-train split with full projects reserved for validation and testing, [build a dataset](data/README.md#hold-out-entire-projects) with a single command. Each training line includes the available tool definitions. You can trace every example back to a Git commit through the archive index.
+The second command combines all projects. Keep that export separate from the training split if you want to measure performance on the reserved projects.
 
 ## Try a project
 
 Download [Cartograph](https://github.com/OneNoted/blood-cartograph/releases/download/v0.4.0/cartograph.html), [Optic Darkroom](https://github.com/OneNoted/blood-optic/releases/download/v0.7.0/studio.html) or [Soundloom Studio](https://github.com/OneNoted/blood-soundloom/releases/download/v0.13.0/session.html) and open the HTML file in a browser. Each contains a working WebAssembly build and runs offline. For a print example, Galley typeset [The Last Crossing](https://github.com/OneNoted/blood-galley/releases/download/v0.5.0/the-last-crossing.pdf) from [this manuscript](https://github.com/OneNoted/blood-galley/blob/v0.5.0/examples/keeper.gal).
+
+You can also listen to [Night Ferry](https://github.com/OneNoted/blood-soundloom/releases/download/v0.15.0/night-ferry.wav), a six-track arrangement rendered by Soundloom, or print [The Dawn Count](https://github.com/OneNoted/blood-galley/releases/tag/v0.11.0), a bird survey workbook with two reusable field cards.
 
 ## Projects
 
 | Project | What you can do |
 | --- | --- |
 | [Cartograph](https://github.com/OneNoted/blood-cartograph) | Sail the Wick Isles, trade cargo and plan a voyage around shifting tides |
-| [Firefly](https://github.com/OneNoted/blood-firefly) | Assemble guest programs, boot a preemptive kernel on a simulated 16-bit CPU and inspect device waveforms |
+| [Firefly](https://github.com/OneNoted/blood-firefly) | Compile Wick programs, boot a preemptive kernel on a simulated 16-bit CPU and inspect device waveforms |
 | [Galley](https://github.com/OneNoted/blood-galley) | Typeset books with footnotes, subset TrueType fonts and impose folded print sheets |
-| [Kestrel](https://github.com/OneNoted/blood-kestrel) | Assemble RV32IM instructions into machine code and compare the bytes with Clang |
+| [Kestrel](https://github.com/OneNoted/blood-kestrel) | Assemble and link RISC-V objects with C, then run them on a simulated RV32IM machine |
 | [Nightjar](https://github.com/OneNoted/blood-nightjar) | Plan step-free journeys on GTFS timetables with overnight services and arrival deadlines |
 | [Optic](https://github.com/OneNoted/blood-optic) | Render vector scenes, composite in linear light and encode still or animated PNGs |
 | [Quarry](https://github.com/OneNoted/blood-quarry) | Import CSV into a persistent SQL database, inspect query plans and run window functions |
