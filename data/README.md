@@ -35,6 +35,8 @@ To rebuild the same splits after adding data, keep the same project assignments 
 
 To measure a new implementation on held-out tasks, see [Grade a fresh implementation](EVALUATION.md). The exercises are drawn from the existing recordings.
 
+To prepare token IDs and labels with a local chat template, see [Keep whole conversations](TOKENS.md).
+
 ## Shorten successful test reports
 
 A project can run hundreds of tests after each edit. If the names of passing tests crowd out useful code, add `--compact-tests` to the dataset command.

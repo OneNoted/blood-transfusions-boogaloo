@@ -12,6 +12,8 @@ Choose one archive. All three cover the same tasks and the same project splits.
 - [Full test reports with starting code](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0005/blood-sft-1280-context.zip) includes the same code excerpts and the names of all tests. The excerpts come from the original commit. [Selection uses the later edits](data/README.md#supply-the-old-code-with-a-task), which gives the model file hints.
 - [Standard training archive](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0005/blood-sft-1280.zip) starts each conversation with the task alone and keeps full test reports. Use this version to study file selection.
 
+[Prepare token IDs and assistant-only labels](data/TOKENS.md) with a local tokenizer. Keep complete examples that exceed your context length in a separate file.
+
 Every example contains a conversation and nine function definitions. A separate index links back to Git. Each [original recording](data/README.md) includes the requirement, starting commit, observed tool results, edits and tested commit. Use those files for replay or to [choose your own held-out projects](data/README.md#hold-out-entire-projects).
 
 ```sh
@@ -66,7 +68,7 @@ For a print project, Galley typeset [The Last Crossing](https://github.com/OneNo
 | [Farad](https://github.com/OneNoted/blood-farad) | Plot filter response, simulate switching transients and compare measurements with ngspice |
 | [Firefly](https://github.com/OneNoted/blood-firefly) | Compile Wick programs, boot a preemptive kernel on a simulated 16-bit CPU and inspect device waveforms |
 | [Folio](https://github.com/OneNoted/blood-folio) | Edit a budget in the browser, recalculate dependent formulas and exchange workbooks with LibreOffice |
-| [Fulcrum](https://github.com/OneNoted/blood-fulcrum) | Build a geared mechanism, simulate contact forces and measure power at the drive shaft |
+| [Fulcrum](https://github.com/OneNoted/blood-fulcrum) | [Build a machine offline](https://github.com/OneNoted/blood-fulcrum/releases/download/v0.4.0/fulcrum.html), rewind a collision and export a trace of motor power |
 | [Galley](https://github.com/OneNoted/blood-galley) | Typeset books with footnotes, subset TrueType fonts and impose folded print sheets |
 | [Groove](https://github.com/OneNoted/blood-groove) | [Edit FLAC down to one sample](https://github.com/OneNoted/blood-groove/releases/tag/v0.7.0) or [compare the two voices of Foxglove](https://github.com/OneNoted/blood-groove/releases/download/v0.13.0/foxglove.html) by ear and pitch |
 | [Hearth](https://github.com/OneNoted/blood-hearth) | [Trace a C function pointer through WebAssembly](https://github.com/OneNoted/blood-hearth/blob/v0.6.0/docs/releases/v0.6.0.md) and [compare two Transfusion builds](https://github.com/OneNoted/blood-hearth/blob/v0.4.0/docs/releases/v0.4.0.md) against Node |
