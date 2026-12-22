@@ -1,6 +1,41 @@
 # Blood transfusions boogaloo
 
-A collection of standalone [Blood](https://github.com/anomalyco/blood) projects and replayable coding tasks for supervised fine-tuning. Each project keeps its own Git history. This repository holds the verifier and the data tools.
+Our research uses 24 standalone [Blood](https://github.com/anomalyco/blood) projects and their Git histories to answer two questions.
+
+- [How well can coding models read, write and debug Blood in an existing project?](#evaluate-a-model)
+- [How closely does Transfusion match Anomaly’s Blood compiler on the same code?](#compiler-compatibility)
+
+## Evaluate a model
+
+Each of the [107 benchmark exercises](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/benchmark-0005/bench-1280.zip) starts at the commit just before a change. For example, can a model add tables to Galley, a PDF typesetter? It has to parse rows, reject inconsistent column counts and size columns to fit their contents without breaking existing layouts.
+
+You can evaluate an existing model without training it or cloning the 24 projects. To try the table exercise, [set up mise](#check-the-verifier) and download the benchmark ZIP to this repository’s root. This example shows the model the new tests because they specify function names the prompt leaves open.
+
+```sh
+mise run benchmark -- start --with-tests bench-1280.zip blood-galley-13f4283504ac runs/tables
+```
+
+Give the model only the printed task and the contents of `runs/tables`. The ZIP, Git history and [development traces](#development-traces) can reveal answers. Once the model finishes, grade its changes in an isolated environment.
+
+```sh
+mise run benchmark -- grade bench-1280.zip blood-galley-13f4283504ac runs/tables
+```
+
+The grader restores the original and new tests, then runs [Transfusion](#what-counts-as-a-pass). It rejects the unchanged project and reports `{"passed":true,"tests":16}` for the published implementation. A different solution can pass too.
+
+For a [model comparison](data/EVALUATION.md#run-an-evaluation), use the **73 Galley exercises** to choose prompts and tool settings. Keep those settings fixed for the **34 Nightjar exercises**. Start a fresh session for each task and give each model the same [tools](data/EVALUATION.md#use-the-training-tools), call budget and access to tests.
+
+Report how many of the 34 tasks each model solved, how many attempts it had and whether it saw the new tests. These projects are public, so prior exposure is possible.
+
+## Compiler compatibility
+
+We developed the projects with [Transfusion](https://github.com/AfkaraLP/transfusion), an independent implementation of Blood, while Anomaly’s compiler was still private. **We haven’t measured compatibility with the official compiler yet.**
+
+The [baseline](data/releases-0001.jsonl) records 52,699 passing test runs across 364 tagged versions. A test that appears in several versions counts once per version. You can [reproduce the baseline](data/HISTORIES.md#check-every-tagged-version) with the pinned Transfusion revision.
+
+To compare the two implementations, record both revisions and run them on the same unmodified commits with the same inputs. Report how many of the 364 versions pass their full suite on both. For each difference, check whether a compiler rejected the program, skipped tests or produced different output.
+
+All 364 versions already pass on Transfusion. That makes them useful for finding code that Anomaly’s compiler rejects or runs differently. To study the reverse, we also need programs written against the official compiler.
 
 ## Get all 24 projects
 
@@ -17,13 +52,15 @@ For tasks that span releases, the [327 release pairs](https://github.com/OneNote
 
 ## Development traces
 
-**1,874 replayed coding tasks** across 24 independent repositories. The training split has 1,730 tasks from 22 projects. Galley contributes 78 validation tasks and Nightjar contributes 66 test tasks. A command fails before the final test suite passes in 1,021 recordings.
+The **1,874 development recordings** capture how changes were made across all 24 projects. In 1,021 recordings a command fails before the final test suite passes. Replaying a recording verifies the original work. Measuring a model’s performance requires a fresh attempt.
 
-Choose one archive. All three cover the same tasks and the same project splits.
+The archives use the split names `train` (1,730 recordings from 22 projects), `validation` (78 from Galley) and `test` (66 from Nightjar). The [107 benchmark exercises](#evaluate-a-model) come from the validation and test splits. For each exercise, the starting code fails the new checks and the published implementation passes them.
 
-- [Compact training archive](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0008/blood-sft-1874-compact.zip) includes the starting code needed for edits and replaces long lists of passing tests with a count. All failures and diagnostics stay intact.
-- [Full test reports with starting code](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0008/blood-sft-1874-context.zip) includes the same code excerpts and the names of all tests. The excerpts come from the original commit. [Selection uses the later edits](data/README.md#supply-the-old-code-with-a-task), which gives the model file hints.
-- [Standard training archive](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0008/blood-sft-1874.zip) starts each conversation with the task alone and keeps full test reports. Use this version to study file selection.
+We provide three exports in supervised fine-tuning (SFT) format. All three contain the same tasks and splits. We haven’t trained a model on these recordings.
+
+- [Compact test reports with starting code](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0008/blood-sft-1874-compact.zip) replace long lists of passing tests with a count. All failures and diagnostics stay intact.
+- [Full test reports with starting code](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0008/blood-sft-1874-context.zip) include the same code excerpts and the names of all tests. Both exports [select excerpts using the later edits](data/README.md#supply-the-old-code-with-a-task), which gives the model hints about which files to open.
+- [Full test reports with the task alone](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0008/blood-sft-1874.zip) preserve the original prompt without file hints. Use this version to study file selection.
 
 [Prepare token IDs and assistant-only labels](data/TOKENS.md) with a local tokenizer, or use the [Qwen2.5-Coder-7B-Instruct copy](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/traces-0008/blood-qwen25-coder-1874.zip). The latter uses the compact archive and a 32,768-token limit. 1,727 of the 1,730 training rows fit. Longer rows remain intact in `overflow/train.jsonl`. The guide explains how to preserve the label mask and separate long conversations.
 
@@ -35,10 +72,6 @@ python3 -m lab.corpus chat data/*.jsonl.gz > training.jsonl
 ```
 
 The second command combines all projects. Keep that export separate from the training split if you want to measure performance on the reserved projects.
-
-## Evaluate a model
-
-[Download 107 coding exercises](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/benchmark-0005/bench-1280.zip) from the held-out projects. Each starts at an earlier Git revision. A separate grader restores the new tests and accepts any implementation that passes the required suite. Use the [JSON lines driver](data/EVALUATION.md#use-the-training-tools) to connect the same nine tools to a model. See the [walkthrough](data/EVALUATION.md) for a GTFS example and instructions for keeping solutions out of the model's context.
 
 ## Try a project
 
