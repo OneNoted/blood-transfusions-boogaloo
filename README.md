@@ -22,7 +22,7 @@ The second command combines all projects. Keep that export separate from the tra
 
 ## Evaluate a model
 
-[Download 82 coding exercises](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/benchmark-0002/bench-512.zip) from the held-out projects. Each starts at an earlier Git revision. A separate grader restores the new tests and accepts any implementation that passes the required suite. See the [walkthrough](data/EVALUATION.md) for a GTFS example and instructions for keeping solutions out of the model's context.
+[Download 82 coding exercises](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/benchmark-0002/bench-512.zip) from the held-out projects. Each starts at an earlier Git revision. A separate grader restores the new tests and accepts any implementation that passes the required suite. Use the [JSON lines driver](data/EVALUATION.md#use-the-training-tools) to connect the same nine tools to a model. See the [walkthrough](data/EVALUATION.md) for a GTFS example and instructions for keeping solutions out of the model's context.
 
 ## Try a project
 
@@ -47,17 +47,18 @@ For a print project, Galley typeset [The Last Crossing](https://github.com/OneNo
 | --- | --- |
 | [Apogee](https://github.com/OneNoted/blood-apogee) | Fly a twin-rotor courier around six mountain stations and plan a route with the flight director |
 | [Cartograph](https://github.com/OneNoted/blood-cartograph) | Sail the Wick Isles, trade cargo and plan a voyage around shifting tides |
-| [Farad](https://github.com/OneNoted/blood-farad) | Calculate voltages, resistance and power dissipation in a loaded voltage divider |
+| [Farad](https://github.com/OneNoted/blood-farad) | Sweep a circuit, inspect filter bandwidth and compare the results with ngspice |
 | [Firefly](https://github.com/OneNoted/blood-firefly) | Compile Wick programs, boot a preemptive kernel on a simulated 16-bit CPU and inspect device waveforms |
-| [Folio](https://github.com/OneNoted/blood-folio) | Evaluate a print shop budget, copy formulas between cells and export a range as CSV |
+| [Folio](https://github.com/OneNoted/blood-folio) | Edit a print shop budget, recalculate dependent formulas and exchange workbooks with LibreOffice |
 | [Galley](https://github.com/OneNoted/blood-galley) | Typeset books with footnotes, subset TrueType fonts and impose folded print sheets |
 | [Kestrel](https://github.com/OneNoted/blood-kestrel) | Link C and RISC-V assembly, boot from flash and debug firmware on a simulated RV32IMC machine |
+| [Lode](https://github.com/OneNoted/blood-lode) | Walk the Git history of these projects, decode packed objects and compare release ancestry |
 | [Nightjar](https://github.com/OneNoted/blood-nightjar) | Plan step-free journeys on GTFS timetables with overnight services and arrival deadlines |
 | [Optic](https://github.com/OneNoted/blood-optic) | Render vector scenes, composite in linear light and encode still or animated PNGs |
 | [Quarry](https://github.com/OneNoted/blood-quarry) | Import CSV into a persistent SQL database, inspect query plans and run window functions |
-| [Rivet](https://github.com/OneNoted/blood-rivet) | Design a mechanism, track its motion and check the clearances in a [section drawing](https://github.com/OneNoted/blood-rivet/releases/tag/v0.6.0) |
-| [Soundloom](https://github.com/OneNoted/blood-soundloom) | Write a score, check the voice leading, arrange stems and export WAV and MIDI |
-| [Spruce](https://github.com/OneNoted/blood-spruce) | Compile scripts, profile recursive calls, transform JSON and rename variables through a [language server](https://github.com/OneNoted/blood-spruce/blob/v0.7.0/docs/releases/v0.7.0.md) |
+| [Rivet](https://github.com/OneNoted/blood-rivet) | Design a mechanism, check clearances in a [section drawing](https://github.com/OneNoted/blood-rivet/releases/tag/v0.6.0) and export a [STEP assembly](https://github.com/OneNoted/blood-rivet/releases/tag/v0.12.0) |
+| [Soundloom](https://github.com/OneNoted/blood-soundloom) | Write a score, [rehearse a waltz](https://github.com/OneNoted/blood-soundloom/releases/download/v0.28.0/play.html), arrange stems and export WAV and MIDI |
+| [Spruce](https://github.com/OneNoted/blood-spruce) | Compile scripts, profile recursive calls, transform JSON and rename variables through a [language server](https://github.com/OneNoted/blood-spruce/blob/v0.8.0/docs/releases/v0.8.0.md) |
 | [Strata](https://github.com/OneNoted/blood-strata) | Record telemetry on simulated SPI NOR flash and recover a filesystem after power loss |
 
 Clone any project and review its `mise.toml`. From its root, run `mise trust`, `mise install` and `mise run test`. The [Quarry releases](https://github.com/OneNoted/blood-quarry/tags), for example, let you check out a working database before and after the planner landed. Look in `docs/releases/` for examples and compatibility notes.
