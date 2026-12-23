@@ -29,13 +29,20 @@ Report how many of the 34 tasks each model solved, how many attempts it had and 
 
 ## Compiler compatibility
 
-We developed the projects with [Transfusion](https://github.com/AfkaraLP/transfusion), an independent implementation of Blood, while Anomaly’s compiler was still private. **We haven’t measured compatibility with the official compiler yet.**
+We developed the projects with [Transfusion](https://github.com/AfkaraLP/transfusion), an independent implementation of Blood, while Anomaly’s compiler was still private. Then we ran both on the same code.
 
-The [baseline](data/releases-0001.jsonl) records 52,699 passing test runs across 364 tagged versions. A test that appears in several versions counts once per version. You can [reproduce the baseline](data/HISTORIES.md#check-every-tagged-version) with the pinned Transfusion revision.
+| | Transfusion | Blood 0.0.20 |
+|---|---|---|
+| Tagged versions that build unchanged | 364 of 364 | **0 of 364** |
+| Definitions accepted after mechanical renames, in the latest version of 23 projects | all | about **86%** |
 
-To compare the two implementations, record both revisions and run them on the same unmodified commits with the same inputs. Report how many of the 364 versions pass their full suite on both. For each difference, check whether a compiler rejected the program, skipped tests or produced different output.
+Every version trips over syntax that Blood dropped before its release, such as `copy struct`. After renaming only what a script can rename, about 2,500 of 17,800 definitions are still refused. Optic comes closest with 97%, Daybook is furthest away with 68%. Most of the rest are methods that Blood never had or names differently, effects that Transfusion did not ask for, and values that were moved or borrowed where Blood wants it written down. Lantern is not counted, since its tests used byte escapes that need a person to translate.
 
-All 364 versions already pass on Transfusion. That makes them useful for finding code that Anomaly’s compiler rejects or runs differently. To study the reverse, we also need programs written against the official compiler.
+The [Transfusion baseline](data/releases-0001.jsonl) has 52,699 passing test runs, where a test that appears in several versions counts once per version. The [Blood report](data/official-0001.jsonl) lists what the compiler refused in each version. To repeat it with the Blood you have installed:
+
+```sh
+python3 -m lab.compatibility blood-projects-0001.zip --jobs 4 > official.jsonl
+```
 
 ## Get all 24 projects
 
