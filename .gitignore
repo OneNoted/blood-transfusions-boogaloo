@@ -11,3 +11,4 @@ __pycache__/
 /local.jsonl.gz
 /bench-*.zip
 /rebuilt.zip
+/build/
