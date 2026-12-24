@@ -101,12 +101,13 @@ We ran both on the same code: every version of the projects that was released fo
 | Tagged versions that build unchanged | 364 of 364 | **0 of 364** |
 | Definitions accepted after mechanical renames, in the last of those versions of 23 projects | all | about **86%** |
 
-Every version trips over syntax that Blood dropped before its release, such as `copy struct`. After renaming only what a script can rename, about 2,500 of 17,800 definitions are still refused. Optic comes closest with 97%, Daybook is furthest away with 68%. Most of the rest are methods that Blood never had or names differently, effects that Transfusion did not ask for, and values that were moved or borrowed where Blood wants it written down. Lantern is not counted, since its tests used byte escapes that need a person to translate.
+Every version trips over syntax that Blood dropped before its release, such as `copy struct`. After renaming only what a script can rename, 2,525 of 17,485 definitions are still refused. Optic comes closest with 97%, Daybook is furthest away with 68%. Most of the rest are methods that Blood never had or names differently, effects that Transfusion did not ask for, and values that were moved or borrowed where Blood wants it written down. Lantern is not counted, since its tests used byte escapes that need a person to translate.
 
-The [Transfusion baseline](data/releases-0001.jsonl) has 52,699 passing test runs, where a test that appears in several versions counts once per version. The [Blood report](data/official-0001.jsonl) lists what the compiler refused in each version. To repeat it with the Blood you have installed:
+The [Transfusion baseline](data/releases-0001.jsonl) has 52,699 passing test runs, where a test that appears in several versions counts once per version. The [Blood report](data/official-0001.jsonl) lists what the compiler refused in each version. The [count after the renames](data/renamed-0001.jsonl) covers the last version of each project, and [lab/renames.py](lab/renames.py) shows what a script can rename. To repeat it with the Blood you have installed:
 
 ```sh
 python3 -m lab.compatibility blood-projects-0001.zip --jobs 4 > official.jsonl
+python3 -m lab.renames blood-projects-0001.zip --jobs 4 > renamed.jsonl
 ```
 
 ### Get all 24 projects
