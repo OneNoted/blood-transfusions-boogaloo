@@ -60,8 +60,10 @@
           "lines": 8570, "tests": 240, "wasm": 365895
         },
         {
-          "repo": "blood-etch", "name": "Etch", "what": "a circuit board editor", "live": false,
-          "do": "Describe a two-layer circuit board in a text file, route it and check it before it is made."
+          "repo": "blood-etch", "name": "Etch", "what": "a circuit board editor", "live": true,
+          "lines": 9960, "tests": 205, "wasm": 376351,
+          "do": "Drag a part, and every connection on the board is routed again.",
+          "alt": "A small circuit board with a yellow chip, red tracks on the front and blue ones on the back, beside its measurements"
         },
         {
           "repo": "blood-galley", "name": "Galley", "what": "a typesetter", "live": true,
