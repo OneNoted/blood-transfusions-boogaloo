@@ -131,8 +131,10 @@
           "lines": 5070, "tests": 129, "wasm": 158785
         },
         {
-          "repo": "blood-lode", "name": "Lode", "what": "a Git history reader", "live": false,
-          "do": "Open a Git repository and follow a line of code back through its versions."
+          "repo": "blood-lode", "name": "Lode", "what": "a Git history viewer", "live": true,
+          "lines": 5724, "tests": 97, "wasm": 556889,
+          "do": "Watch a file grow commit by commit, or open the history of your own repository.",
+          "alt": "The history of a source file as coloured layers of ground, one for each commit, beside the file itself"
         },
         {
           "repo": "blood-strata", "name": "Strata", "what": "a log on a flash chip", "live": true,
