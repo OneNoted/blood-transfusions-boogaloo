@@ -24,9 +24,12 @@ async function newest(project: Project): Promise<string> {
   return here;
 }
 
+const literal = /\br(#*)"[\s\S]*?"\1|"(?:\\.|[^"\\\n])*"/g;
+const withoutStoredText = (code: string) => code.replace(literal, text => (text.includes("\n") ? 'r""' : text));
+
 async function blood(project: Project, commit: string): Promise<{ lines: number; tests: number }> {
-  const text = await git("-C", join(clones, project.repo), "grep", "-hI", "-e", "[^[:space:]]", commit, "--", "*.blood");
-  const lines = text.split("\n");
+  const text = await git("-C", join(clones, project.repo), "grep", "-ha", "-e", "", commit, "--", "*.blood");
+  const lines = withoutStoredText(text).split("\n").filter(line => line.trim());
   return { lines: lines.length, tests: lines.filter(line => /^\s*test\s+r?#*"/.test(line)).length };
 }
 

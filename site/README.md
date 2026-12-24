@@ -17,7 +17,7 @@ bun site/build.ts
 4. Look at `build/site/index.html` and at the picture. If something is cut off, choose a part of the page with `"view"` and take it again: `x`, `y` and `w` in pixels, always 16:10, in a window of `width` by `height` (1280 by 800 if left out), after `wait` seconds (5 if left out).
 5. Commit `site/` and `README.md`.
 
-`picture.ts` needs Chromium, ImageMagick and `avifenc`. It takes a PNG as a second argument instead of the live page. `measure.ts` counts in the clones in the given folder and downloads each module from its live page. It measures all live projects, so that the numbers are of the same day. `card.ts` draws the preview picture for links and the touch icon again.
+`picture.ts` needs Chromium, ImageMagick and `avifenc`. It takes a PNG as a second argument instead of the live page. `measure.ts` counts in the clones in the given folder, leaves out raw strings that span lines, such as a web page that a program carries, and downloads each module from its live page. It measures all live projects, so that the numbers are of the same day. `card.ts` draws the preview picture for links and the touch icon again.
 
 ## What the build checks
 

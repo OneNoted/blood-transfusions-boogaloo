@@ -123,7 +123,7 @@ function about(): string {
       <div>
         <p>Each program comes in two forms, made from the same Blood code: the page, where it runs as WebAssembly, and a command for Linux and macOS that you can download from its repository. ${safe(least.name)} sends ${kilobytes(least.wasm)} KB of WebAssembly to your browser and ${safe(most.name)}, the largest, ${kilobytes(most.wasm)} KB.</p>
         <p>Not everything you see is Blood. The physics, the parsers, the typesetting and the search are. The buttons and the drawing around them are HTML, CSS and JavaScript.</p>${table()}
-        <p class="note">Measured on ${date}. Lines are those in <code>.blood</code> files that are not empty, tests included. WebAssembly is the compressed module that the live page downloads.</p>
+        <p class="note">Measured on ${date}. Lines are those in <code>.blood</code> files that are not empty, tests included, without web pages and other text that a program keeps in a long string. WebAssembly is the compressed module that the live page downloads.</p>
       </div>
     </section>`;
 }
