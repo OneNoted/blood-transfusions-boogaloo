@@ -42,8 +42,10 @@
           "lines": 3933, "tests": 113, "wasm": 19162
         },
         {
-          "repo": "blood-soundloom", "name": "Soundloom", "what": "a synthesizer that reads scores", "live": false,
-          "do": "Write a score in a text file and hear it played."
+          "repo": "blood-soundloom", "name": "Soundloom", "what": "a synthesizer that reads scores", "live": true,
+          "lines": 13513, "tests": 344, "wasm": 469558,
+          "do": "Write music as text, and see the notes and hear them while you type.",
+          "alt": "Two staves of music, each above a coloured band with the same bars written as text, and a red line where the tune is playing"
         },
         {
           "repo": "blood-rivet", "name": "Rivet", "what": "a CAD program", "live": true,

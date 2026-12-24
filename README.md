@@ -12,6 +12,7 @@ Programs written in [Blood](https://blood-lang.org), a new programming language 
 | [<img src="site/pictures/fulcrum.webp" width="260" alt="An orange motor turns a green gear, and a brass rod pushes a blue block against a spring">](https://onenoted.github.io/blood-fulcrum/) | **[Fulcrum](https://onenoted.github.io/blood-fulcrum/)**, a physics workshop<br>Join gears, springs and motors into a machine, and grab it while it runs. [Source](https://github.com/OneNoted/blood-fulcrum) |
 | [<img src="site/pictures/cartograph.webp" width="260" alt="Seven pixel-art islands with windmills, lighthouses and factories in a blue sea">](https://onenoted.github.io/blood-cartograph/) | **[Cartograph](https://onenoted.github.io/blood-cartograph/)**, a sailing game<br>Trade between seven islands and light three lighthouses. [Source](https://github.com/OneNoted/blood-cartograph) |
 | [<img src="site/pictures/optic.webp" width="260" alt="A lighthouse on a rocky coast at dusk, pale on the left and colourful after the edit on the right, beside a histogram and sliders">](https://onenoted.github.io/blood-optic/) | **[Optic](https://onenoted.github.io/blood-optic/)**, a photo editor<br>Pull a line across the photo to compare before and after. The photo never leaves your device. [Source](https://github.com/OneNoted/blood-optic) |
+| [<img src="site/pictures/soundloom.webp" width="260" alt="Two staves of music, each above a coloured band with the same bars written as text, and a red line where the tune is playing">](https://onenoted.github.io/blood-soundloom/) | **[Soundloom](https://onenoted.github.io/blood-soundloom/)**, a synthesizer that reads scores<br>Write music as text, and see the notes and hear them while you type. [Source](https://github.com/OneNoted/blood-soundloom) |
 | [<img src="site/pictures/rivet.webp" width="260" alt="A small steel gear and a large brass one with five spokes, beside the text that describes them">](https://onenoted.github.io/blood-rivet/) | **[Rivet](https://onenoted.github.io/blood-rivet/)**, a CAD program<br>Change a tooth count in the text, and the gears are rebuilt while they turn. [Source](https://github.com/OneNoted/blood-rivet) |
 | [<img src="site/pictures/farad.webp" width="260" alt="A circuit with a coil and a capacitor, two probes, and the ringing voltage they measure on a chart">](https://onenoted.github.io/blood-farad/) | **[Farad](https://onenoted.github.io/blood-farad/)**, a circuit simulator<br>Drag a resistor or a capacitor and the curve bends while you move it. [Source](https://github.com/OneNoted/blood-farad) |
 | [<img src="site/pictures/etch.webp" width="260" alt="A small circuit board with a yellow chip, red tracks on the front and blue ones on the back, beside its measurements">](https://onenoted.github.io/blood-etch/) | **[Etch](https://onenoted.github.io/blood-etch/)**, a circuit board editor<br>Drag a part, and every connection on the board is routed again. [Source](https://github.com/OneNoted/blood-etch) |
@@ -32,15 +33,11 @@ Programs written in [Blood](https://blood-lang.org), a new programming language 
 | [<img src="site/pictures/ridgeline.webp" width="260" alt="A block of blue sea with a mountain island, a red path between two flags, and a staff that sets the water level">](https://onenoted.github.io/blood-ridgeline/) | **[Ridgeline](https://onenoted.github.io/blood-ridgeline/)**, a terrain workbench<br>Raise the sea until the mountain path is cut, or open real elevation data. [Source](https://github.com/OneNoted/blood-ridgeline) |
 | [<img src="site/pictures/folio.webp" width="260" alt="A spreadsheet of print editions with sales, costs and margins as numbers and bars">](https://onenoted.github.io/blood-folio/) | **[Folio](https://onenoted.github.io/blood-folio/)**, a spreadsheet<br>Drag a number and see every cell that follows from it. It opens Excel, ODS and CSV files. [Source](https://github.com/OneNoted/blood-folio) |
 
-Still being moved to the current Blood, so there is no page to open yet:
-
-- **[Soundloom](https://github.com/OneNoted/blood-soundloom)**, a synthesizer that reads scores. Write a score in a text file and hear it played.
-
 ## Try a project
 
 **In the browser:** click a picture above. There is nothing to install, and the files you open stay on your device.
 
-**In a terminal:** every project with a picture has a program for Linux (x86-64 and ARM) and macOS (ARM) in its latest release, for example [Quarry](https://github.com/OneNoted/blood-quarry/releases/latest).
+**In a terminal:** every project has a program for Linux (x86-64 and ARM) and macOS (ARM) in its latest release, for example [Quarry](https://github.com/OneNoted/blood-quarry/releases/latest).
 
 **From source:** install Blood, which needs Clang 16 or newer. The steps are the same for all of them. This is Quarry, which runs SQL on CSV files.
 
@@ -55,7 +52,7 @@ blood build -o build/quarry
 build/quarry 'select stone, sum(area) as sold from orders group by stone order by sold desc limit 3' examples/yard/orders.csv
 ```
 
-`blood test` runs the tests of a project, and `docs/` explains how to use it. Blood is pre-alpha, so a new release can break a build. Each project with a picture is tested with the newest release on every push.
+`blood test` runs the tests of a project, and `docs/` explains how to use it. Blood is pre-alpha, so a new release can break a build. Each project is tested with the newest release on every push.
 
 ## Research
 
@@ -66,7 +63,7 @@ The projects began while Anomaly’s compiler was still private, on [Transfusion
 
 We evaluate models that exist. No model is trained here.
 
-**The data describes the old versions.** The benchmark, the recordings and the histories below refer to commits up to 22 December 2026 and to Transfusion. Every project with a picture [above](#projects) has since moved to Blood’s own compiler and was largely rewritten, so its code on `main` looks different. The old commits and tags are all still there.
+**The data describes the old versions.** The benchmark, the recordings and the histories below refer to commits up to 22 December 2026 and to Transfusion. All 24 projects have since moved to Blood’s own compiler and were largely rewritten, so their code on `main` looks different. The old commits and tags are all still there.
 
 ### Evaluate a model
 
