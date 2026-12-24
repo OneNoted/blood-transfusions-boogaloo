@@ -17,14 +17,14 @@
           "repo": "blood-fulcrum", "name": "Fulcrum", "what": "a physics workshop", "live": true,
           "do": "Join gears, springs and motors into a machine, and grab it while it runs.",
           "alt": "An orange motor turns a green gear, and a brass rod pushes a blue block against a spring",
-          "view": { "x": 40, "y": 306, "w": 1050, "height": 990 },
+          "view": { "x": 0, "y": 0, "w": 1280 },
           "lines": 8401, "tests": 211, "wasm": 116153
         },
         {
           "repo": "blood-cartograph", "name": "Cartograph", "what": "a sailing game", "live": true,
           "do": "Trade between seven islands and light three lighthouses.",
           "alt": "Seven pixel-art islands with windmills, lighthouses and factories in a blue sea",
-          "view": { "x": 24, "y": 94, "w": 850 },
+          "view": { "x": 38, "y": 95, "w": 830 },
           "lines": 6037, "tests": 111, "wasm": 81580
         }
       ]
@@ -37,8 +37,8 @@
         {
           "repo": "blood-optic", "name": "Optic", "what": "a photo editor", "live": true,
           "do": "Pull a line across the photo to compare before and after. The photo never leaves your device.",
-          "alt": "A rocky coast at dusk, pale before and colourful after the edit, beside a histogram and sliders",
-          "view": { "x": 330, "y": 112, "w": 950 },
+          "alt": "A lighthouse on a rocky coast at dusk, pale on the left and colourful after the edit on the right, beside a histogram and sliders",
+          "view": { "x": 0, "y": 68, "w": 1100, "width": 1100, "height": 900 },
           "lines": 3933, "tests": 113, "wasm": 19162
         },
         {
@@ -52,8 +52,8 @@
         {
           "repo": "blood-farad", "name": "Farad", "what": "a circuit simulator", "live": true,
           "do": "Drag a resistor or a capacitor and the curve bends while you move it.",
-          "alt": "A circuit with a coil and a capacitor, two probes, and the ringing voltage they measure",
-          "view": { "x": 0, "y": 234, "w": 900, "width": 900, "height": 1000 },
+          "alt": "A circuit with a coil and a capacitor, two probes, and the ringing voltage they measure on a chart",
+          "view": { "x": 0, "y": 0, "w": 1280, "wait": 8 },
           "lines": 10108, "tests": 240, "wasm": 365895
         },
         {
@@ -81,22 +81,22 @@
         {
           "repo": "blood-firefly", "name": "Firefly", "what": "a 16-bit computer", "live": true,
           "do": "Draw on its paper, type on its keys, change its programs, and run it backwards.",
-          "alt": "A small computer with green lights has drawn a sailing boat on paper, beside the program that did it",
-          "view": { "x": 415, "y": 60, "w": 865 },
+          "alt": "A small computer with keys and green lights has drawn a sailing boat on paper, beside the program that did it",
+          "view": { "x": 0, "y": 0, "w": 1280, "wait": 9 },
           "lines": 13130, "tests": 321, "wasm": 151247
         },
         {
           "repo": "blood-shuttle", "name": "Shuttle", "what": "a parser generator", "live": true,
           "do": "Type a grammar and a line of text, and see the tree it makes of them.",
           "alt": "The sum 8 + 4 * (7 - 2) with its parse tree hanging below it",
-          "view": { "x": 20, "y": 120, "w": 780 },
+          "view": { "x": 10, "y": 118, "w": 800 },
           "lines": 17126, "tests": 266, "wasm": 213509
         },
         {
           "repo": "blood-kestrel", "name": "Kestrel", "what": "a RISC-V chip and its assembler", "live": true,
           "do": "Change a digit in the assembly, and the bird on the lights changes with it.",
           "alt": "A bird in yellow lights on a red board, above the registers of the chip that draws it",
-          "view": { "x": 14, "y": 150, "w": 1000 },
+          "view": { "x": 12, "y": 143, "w": 1056, "width": 1080, "height": 900 },
           "lines": 9354, "tests": 193, "wasm": 187999
         },
         {
@@ -117,14 +117,14 @@
           "repo": "blood-atoll", "name": "Atoll", "what": "a disk image editor", "live": true,
           "do": "Drop in a floppy or SD card image and see where every file sits on it.",
           "alt": "A round map of a floppy disk with coloured rings of clusters, and arcs that join the pieces of one file",
-          "view": { "x": 0, "y": 218, "w": 900, "width": 900, "height": 1000 },
+          "view": { "x": 0, "y": 211, "w": 900, "width": 900, "height": 1000 },
           "lines": 6762, "tests": 129, "wasm": 155298
         },
         {
           "repo": "blood-hearth", "name": "Hearth", "what": "a WebAssembly debugger", "live": true,
           "do": "Open a .wasm file and step through its run, forwards or back.",
           "alt": "A run of a WebAssembly program as nested green and purple bars, stopped at one instruction",
-          "view": { "x": 0, "y": 160, "w": 1000, "width": 1000 },
+          "view": { "x": 0, "y": 185, "w": 1000, "width": 1000, "height": 850 },
           "lines": 5837, "tests": 129, "wasm": 158785
         },
         {
@@ -134,8 +134,8 @@
         {
           "repo": "blood-strata", "name": "Strata", "what": "a log on a flash chip", "live": true,
           "do": "Pull the plug in the middle of a write and lose no saved reading.",
-          "alt": "A black flash chip on pink, with every stored bit as a lit square and two blocks still empty",
-          "view": { "x": 0, "y": 52, "w": 850 },
+          "alt": "A black flash chip on pink with every stored bit as a small square, and a cable to a yellow button that says Pull the plug",
+          "view": { "x": 0, "y": 0, "w": 1040, "width": 1040, "height": 700, "wait": 8 },
           "lines": 4338, "tests": 118, "wasm": 25043
         }
       ]
@@ -148,22 +148,22 @@
         {
           "repo": "blood-nightjar", "name": "Nightjar", "what": "a trip planner", "live": true,
           "do": "Plan a trip by train, bus and ferry, and see what happens if you miss the ferry.",
-          "alt": "A town map with train, bus and ferry lines and the planned trip, above a chart of all departures",
-          "view": { "x": 410, "y": 58, "w": 870 },
+          "alt": "The planned trip as a list, as thick lines on a town map with a ferry, and in a chart of all departures",
+          "view": { "x": 0, "y": 0, "w": 1280 },
           "lines": 9599, "tests": 191, "wasm": 349722
         },
         {
           "repo": "blood-daybook", "name": "Daybook", "what": "a meeting planner", "live": true, "module": "board.wasm",
           "do": "Pull at everyone’s working hours until one time suits them all.",
           "alt": "The working hours of five people in Stockholm, Kolkata and New York, with a ribbon through the time that suits all",
-          "view": { "x": 0, "y": 190, "w": 1000, "width": 1000, "height": 1000 },
+          "view": { "x": 0, "y": 183, "w": 1000, "width": 1000, "height": 1000 },
           "lines": 10074, "tests": 192, "wasm": 275216
         },
         {
           "repo": "blood-lantern", "name": "Lantern", "what": "a search engine for folders", "live": true,
           "do": "Open a folder and search every line in it while you type.",
-          "alt": "A search for lamp or light above a row of dark houses whose windows light up where a line matches",
-          "view": { "x": 40, "y": 152, "w": 975 },
+          "alt": "A search for lamp or light above a row of dark houses whose windows light up where a line matches, with the lines below",
+          "view": { "x": 0, "y": 149, "w": 1280, "height": 1000 },
           "lines": 4710, "tests": 90, "wasm": 171603
         },
         {
@@ -181,7 +181,7 @@
           "repo": "blood-folio", "name": "Folio", "what": "a spreadsheet", "live": true,
           "do": "Drag a number and see every cell that follows from it. It opens Excel, ODS and CSV files.",
           "alt": "A spreadsheet of print editions with sales, costs and margins as numbers and bars",
-          "view": { "x": 490, "y": 44, "w": 790 },
+          "view": { "x": 488, "y": 54, "w": 792 },
           "lines": 9768, "tests": 274, "wasm": 569273
         }
       ]
