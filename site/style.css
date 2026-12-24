@@ -128,7 +128,7 @@ h1 span {
   max-width: 46em;
   margin-block: 8px 24px;
   font-size: 20px;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 section {
@@ -150,6 +150,7 @@ section {
 
 h2 {
   margin-block-end: 18px;
+  text-wrap: balance;
   font-size: clamp(34px, 4.2cqi, 56px);
   line-height: 1.1;
 }
@@ -186,21 +187,11 @@ article {
   grid-area: 1 / 2 / span 2;
 }
 
-.big picture {
-  flex: 1;
-  min-height: 0;
-}
-
 article img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 3px;
-}
-
-.big img {
-  height: 100%;
-  object-fit: cover;
 }
 
 article:has(h3 a:hover) img {
@@ -311,7 +302,7 @@ pre {
   background: #17181a;
   color: #eeeeec;
   border-radius: 3px;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .note {
@@ -423,8 +414,14 @@ footer {
     font-size: 16px;
   }
 
+  header {
+    position: relative;
+  }
+
   .hub {
-    display: none;
+    position: absolute;
+    inset-block-start: 17px;
+    inset-inline-end: var(--edge);
   }
 
   .lead {
@@ -432,14 +429,30 @@ footer {
   }
 
   pre {
+    max-width: none;
     margin-inline: calc(-1 * var(--edge));
+    padding-inline: var(--edge);
     border-radius: 0;
-    font-size: 15px;
   }
 
   th,
   td {
     padding-inline-start: 8px;
+  }
+}
+
+@media (max-width: 350px) {
+  .hub {
+    display: none;
+  }
+
+  thead th {
+    font-size: 12px;
+  }
+
+  th,
+  td {
+    padding-inline-start: 4px;
   }
 }
 

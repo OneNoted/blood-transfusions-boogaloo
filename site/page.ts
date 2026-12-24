@@ -1,4 +1,4 @@
-import { address, groups, isShown, measured, picture, projects, source, widths, type Group, type Project, type Shown } from "./projects";
+import { address, groups, isShown, measured, picture, projects, safe, source, widths, type Group, type Project, type Shown } from "./projects";
 
 export const base = "https://onenoted.github.io/blood-transfusions-boogaloo/";
 const hub = "https://github.com/OneNoted/blood-transfusions-boogaloo";
@@ -24,8 +24,6 @@ const total = (field: "lines" | "tests" | "wasm") => shown.reduce((sum, project)
 const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 const spoken = (number: number) => words[number] ?? count.format(number);
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
-const safe = (text: string) =>
-  text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const anchor = (group: Group) => group.short.toLowerCase().replaceAll(" ", "-");
 const date = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(measured));
 
@@ -88,10 +86,8 @@ function rest(): string {
     </section>`;
 }
 
-const sample = `pub fn read_file(path: str) -> Vec<u8> needs { std.sys.Fs } fails { Fault } {
-    let bytes = read_beyond(path, MOST_INPUT)?
-    if bytes.len() > MOST_INPUT { fail .TooLong { path: path.clone(), limit: MOST_INPUT } }
-    bytes
+const sample = `pub fn save(path: str, bytes: [u8]) needs { std.sys.Fs } fails { Fault } {
+    try { replace(path, bytes)? } catch { error => fail .Io(error.with_path(path)) }
 }`;
 
 function table(): string {
@@ -117,15 +113,15 @@ function about(): string {
     <section id="blood" class="about">
       <h2>What Blood is</h2>
       <div>
-        <p><a href="https://blood-lang.org">Blood</a>, also called bloodlang, is a programming language by Anomaly. It compiles to native programs and to WebAssembly, and it manages memory without a garbage collector. A function says in its first line what it touches and how it can fail, and the compiler checks both. This one, from <a href="${hub.replace("blood-transfusions-boogaloo", "blood-strata")}/blob/v0.7.0/cli/files.blood">Strata</a>, reads files and can end in a <code>Fault</code>:</p>
+        <p><a href="https://blood-lang.org">Blood</a>, also called bloodlang, is a programming language by Anomaly. It compiles to native programs and to WebAssembly, and it manages memory without a garbage collector. A function says in its first line what it touches and how it can fail, and the compiler checks both. This one, from <a href="${hub.replace("blood-transfusions-boogaloo", "blood-strata")}/blob/v0.7.0/cli/files.blood">Strata</a>, writes a file, so it needs the file system, and it can fail with a <code>Fault</code>:</p>
         <pre tabindex="0"><code>${safe(sample)}</code></pre>
         <p>Blood is young. Its makers call it pre-alpha, and a new release can break working code.</p>
       </div>
     </section>
     <section class="about">
-      <h2>What these programs show</h2>
+      <h2>How they are made</h2>
       <div>
-        <p>The same Blood code runs in both places: in the page, as WebAssembly, and as a command for Linux and macOS that you can download from each repository. The WebAssembly is small. ${safe(least.name)} sends ${kilobytes(least.wasm)} KB of it to your browser and ${safe(most.name)}, the largest, ${kilobytes(most.wasm)} KB.</p>
+        <p>Each program comes in two forms, made from the same Blood code: the page, where it runs as WebAssembly, and a command for Linux and macOS that you can download from its repository. ${safe(least.name)} sends ${kilobytes(least.wasm)} KB of WebAssembly to your browser and ${safe(most.name)}, the largest, ${kilobytes(most.wasm)} KB.</p>
         <p>Not everything you see is Blood. The physics, the parsers, the typesetting and the search are. The buttons and the drawing around them are HTML, CSS and JavaScript.</p>${table()}
         <p class="note">Measured on ${date}. Lines are those in <code>.blood</code> files that are not empty, tests included. WebAssembly is the compressed module that the live page downloads.</p>
       </div>
@@ -193,7 +189,7 @@ export const page = (style: string) => `<!doctype html>
   <meta property="og:image" content="${base}card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The words Programs written in Blood above pictures of a flight game, a physics workshop and other programs">
+  <meta property="og:image:alt" content="The words Programs written in Blood above pictures of a flight game, a photo editor, a physics workshop, a small computer, a disk map and a sailing game">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="touch.png">
@@ -212,7 +208,7 @@ export const page = (style: string) => `<!doctype html>
   </header>
   <main>
     <h1>Programs <span>written in Blood</span></h1>
-    <p class="lead">Blood is a new programming language. Here are ${shown.length} examples of programs written in it. Each picture opens the real one in your browser, with nothing to install.</p>${groups.map(section).join("")}${rest()}${about()}${research}
+    <p class="lead">Blood is a new programming language. Here are ${shown.length} programs written in it. Pick one and it opens in your browser, with nothing to install.</p>${groups.map(section).join("")}${rest()}${about()}${research}
   </main>
   <footer>
     <p>An unofficial collection by <a href="https://github.com/OneNoted">OneNoted</a>. Blood is made by <a href="https://github.com/anomalyco/blood">Anomaly</a>. To build one of the programs yourself, see <a href="${hub}#try-a-project">the steps on GitHub</a>.</p>

@@ -29,6 +29,8 @@ export const projects = groups.flatMap(group => group.projects);
 
 export const address = (project: Project) => `https://onenoted.github.io/${project.repo}/`;
 export const source = (project: Project) => `https://github.com/OneNoted/${project.repo}`;
+export const safe = (text: string) =>
+  text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 export const picture = (project: Project) => project.name.toLowerCase();
 export const pictures = (project: Project) => [
   ...widths.map(width => `${picture(project)}-${width}.avif`),
