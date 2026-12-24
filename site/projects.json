@@ -73,8 +73,10 @@
           "lines": 5725, "tests": 132, "wasm": 213780
         },
         {
-          "repo": "blood-groove", "name": "Groove", "what": "an audio editor for FLAC", "live": false,
-          "do": "Cut and join recordings down to the single sample, without losing any sound."
+          "repo": "blood-groove", "name": "Groove", "what": "a FLAC workshop", "live": true, "module": "viewer.wasm",
+          "lines": 11165, "tests": 262, "wasm": 148149,
+          "do": "See the spectrogram of a recording and cut out a passage without losing a sample.",
+          "alt": "The spectrogram of a song in orange and violet, with a row of bars below it, one for each frame of the file"
         }
       ]
     },
