@@ -46,8 +46,11 @@
           "do": "Write a score in a text file and hear it played."
         },
         {
-          "repo": "blood-rivet", "name": "Rivet", "what": "a solid modeler", "live": false,
-          "do": "Design parts and mechanisms in a text file, then draw them and export them as STEP files."
+          "repo": "blood-rivet", "name": "Rivet", "what": "a CAD program", "live": true,
+          "lines": 7003, "tests": 165, "wasm": 190774,
+          "do": "Change a tooth count in the text, and the gears are rebuilt while they turn.",
+          "alt": "A small steel gear and a large brass one with five spokes, beside the text that describes them",
+          "view": { "x": 0, "y": 0, "w": 1280 }
         },
         {
           "repo": "blood-farad", "name": "Farad", "what": "a circuit simulator", "live": true,
