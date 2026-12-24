@@ -11,6 +11,8 @@ async function run(...words: string[]) {
 }
 
 async function photograph(page: string, view: View): Promise<Uint8Array> {
+  const { status } = await fetch(page);
+  if (status !== 200) throw new Error(`${page} answers ${status}, so there is nothing to photograph yet`);
   const browser = await Browser.open();
   try {
     const shot = {
