@@ -96,9 +96,9 @@ export class Browser {
     return Buffer.from(reply.data, "base64");
   }
 
-  close() {
-    this.socket.close();
-    this.process.kill();
-    rmSync(this.folder, { recursive: true, force: true });
+  async close() {
+    this.socket.send(JSON.stringify({ id: 0, method: "Browser.close" }));
+    await this.process.exited;
+    rmSync(this.folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
 }

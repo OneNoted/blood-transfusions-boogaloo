@@ -13,5 +13,5 @@ try {
   await browser.visit(`data:text/html,${encodeURIComponent(`<body style="margin:0;padding:18px;background:#d6d7d6">${mark}`)}`, touch);
   await Bun.write(join(import.meta.dir, "touch.png"), await browser.picture(touch));
 } finally {
-  browser.close();
+  await browser.close();
 }

@@ -24,7 +24,7 @@ async function photograph(page: string, view: View): Promise<Uint8Array> {
     await browser.visit(page, shot);
     return await browser.picture(shot);
   } finally {
-    browser.close();
+    await browser.close();
   }
 }
 
