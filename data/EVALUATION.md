@@ -2,7 +2,7 @@
 
 [Download the evaluation archive for the 1,280-task release](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/download/benchmark-0005/bench-1280.zip). It contains **107 exercises** selected from the [1,280 development recordings](https://github.com/OneNoted/blood-transfusions-boogaloo/releases/tag/traces-0005). These are the same held-out tasks in a form that lets you test a new implementation. The archive includes the initial files and the grading material, so no project clones are needed.
 
-Run only programs you trust. Grading invokes the pinned Blood interpreter with the permissions of your account. Temporary directories keep outputs separate. Use a disposable environment for untrusted code.
+Run only programs you trust. Grading invokes the pinned Transfusion interpreter with the permissions of your account. Temporary directories keep outputs separate. Use a disposable environment for untrusted code.
 
 ## Try one case
 

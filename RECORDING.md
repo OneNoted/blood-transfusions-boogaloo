@@ -1,6 +1,6 @@
 # Record a development task
 
-Review [mise.toml](mise.toml), then run `mise trust` and `mise install` in this repository. Clone the Blood project under `projects/` and start on a clean commit. Keep its Blood sources in `src/` and use one `package.blood` manifest.
+Review [mise.toml](mise.toml), then run `mise trust` and `mise install` in this repository. Clone the Blood project under `projects/` and start on a clean commit. The recorder runs Transfusion, which cannot read the projects as they are today, so check out a version from before their move to Anomaly’s compiler, such as `v0.12.0` of Nightjar. Keep its Blood sources in `src/` and use one `package.blood` manifest.
 
 The recorder observes only the commands you run through it and changes to your Blood sources, examples and fixtures between commands. It records source edits as line-based patches with the old text. Shell history, editor actions and private conversations are outside the format.
 

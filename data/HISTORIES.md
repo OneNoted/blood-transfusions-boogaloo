@@ -1,6 +1,6 @@
 # Restore public project histories
 
-The `blood-projects-0001.zip` release contains 24 standalone Git bundles and a manifest. Each bundle contains the full history reachable from its project’s published `main` and the corresponding stable release tags. You can replay older tasks without contacting GitHub. The [recordings](README.md) and the Blood compiler are separate.
+The `blood-projects-0001.zip` release contains 24 standalone Git bundles and a manifest. Each bundle contains the full history reachable from its project’s `main` on 22 December 2026, before the move to Anomaly’s compiler, and the corresponding stable release tags. You can replay older tasks without contacting GitHub. The [recordings](README.md) and the Blood compiler are separate.
 
 The SHA-256 of `blood-projects-0001.zip` is `dde1d3921c579f1733ba651a3df4d74d4ff7066fe1aa381ccce41122d7afbdf5`.
 
