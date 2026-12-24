@@ -26,6 +26,7 @@ Programs written in [Blood](https://blood-lang.org), a new programming language 
 | [<img src="site/pictures/daybook.webp" width="260" alt="The working hours of five people in Stockholm, Kolkata and New York, with a ribbon through the time that suits all">](https://onenoted.github.io/blood-daybook/) | **[Daybook](https://onenoted.github.io/blood-daybook/)**, a meeting planner<br>Pull at everyone’s working hours until one time suits them all. [Source](https://github.com/OneNoted/blood-daybook) |
 | [<img src="site/pictures/lantern.webp" width="260" alt="A search for lamp or light above a row of dark houses whose windows light up where a line matches, with the lines below">](https://onenoted.github.io/blood-lantern/) | **[Lantern](https://onenoted.github.io/blood-lantern/)**, a search engine for folders<br>Open a folder and search every line in it while you type. [Source](https://github.com/OneNoted/blood-lantern) |
 | [<img src="site/pictures/quarry.webp" width="260" alt="An SQL query over three small tables about stones, and the rows it returns">](https://onenoted.github.io/blood-quarry/) | **[Quarry](https://onenoted.github.io/blood-quarry/)**, SQL for CSV files<br>Drop CSV files on the page, join them with SQL and see the rows while you type. [Source](https://github.com/OneNoted/blood-quarry) |
+| [<img src="site/pictures/ridgeline.webp" width="260" alt="A block of blue sea with a mountain island, a red path between two flags, and a staff that sets the water level">](https://onenoted.github.io/blood-ridgeline/) | **[Ridgeline](https://onenoted.github.io/blood-ridgeline/)**, a terrain workbench<br>Raise the sea until the mountain path is cut, or open real elevation data. [Source](https://github.com/OneNoted/blood-ridgeline) |
 | [<img src="site/pictures/folio.webp" width="260" alt="A spreadsheet of print editions with sales, costs and margins as numbers and bars">](https://onenoted.github.io/blood-folio/) | **[Folio](https://onenoted.github.io/blood-folio/)**, a spreadsheet<br>Drag a number and see every cell that follows from it. It opens Excel, ODS and CSV files. [Source](https://github.com/OneNoted/blood-folio) |
 
 Still being moved to the current Blood, so there is no page to open yet:
@@ -34,7 +35,6 @@ Still being moved to the current Blood, so there is no page to open yet:
 - **[Etch](https://github.com/OneNoted/blood-etch)**, a circuit board editor. Describe a two-layer circuit board in a text file, route it and check it before it is made.
 - **[Groove](https://github.com/OneNoted/blood-groove)**, an audio editor for FLAC. Cut and join recordings down to the single sample, without losing any sound.
 - **[Lode](https://github.com/OneNoted/blood-lode)**, a Git history reader. Open a Git repository and follow a line of code back through its versions.
-- **[Ridgeline](https://github.com/OneNoted/blood-ridgeline)**, a terrain workbench. Find a route over a mountain and read its climb, or raise the water until it is cut off.
 
 ## Try a project
 

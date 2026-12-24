@@ -177,8 +177,10 @@
           "lines": 5269, "tests": 179, "wasm": 237008
         },
         {
-          "repo": "blood-ridgeline", "name": "Ridgeline", "what": "a terrain workbench", "live": false,
-          "do": "Find a route over a mountain and read its climb, or raise the water until it is cut off."
+          "repo": "blood-ridgeline", "name": "Ridgeline", "what": "a terrain workbench", "live": true,
+          "lines": 9194, "tests": 290, "wasm": 584067,
+          "do": "Raise the sea until the mountain path is cut, or open real elevation data.",
+          "alt": "A block of blue sea with a mountain island, a red path between two flags, and a staff that sets the water level"
         },
         {
           "repo": "blood-folio", "name": "Folio", "what": "a spreadsheet", "live": true,
